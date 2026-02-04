@@ -1,0 +1,2301 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Time2Dine – Funcții (Prezentare)</title>
+    <meta
+      name="description"
+      content="Prezentare pe pași a funcțiilor Time2Dine: comenzi, rezervări, zone de livrare, bonuri, bucătărie, livrare și POS."
+    />
+    <style>
+      :root {
+        --bg: #0b1020;
+        --panel: rgba(255, 255, 255, 0.06);
+        --panel-strong: rgba(255, 255, 255, 0.1);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.72);
+        --muted2: rgba(255, 255, 255, 0.55);
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #7c5cff;
+        --accent2: #22c55e;
+        --danger: #ef4444;
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+        --radius: 18px;
+        --maxw: 90vw;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: radial-gradient(
+            1000px 600px at 20% 10%,
+            rgba(124, 92, 255, 0.35),
+            transparent 55%
+          ),
+          radial-gradient(
+            900px 500px at 85% 20%,
+            rgba(34, 197, 94, 0.22),
+            transparent 55%
+          ),
+          radial-gradient(
+            1200px 800px at 50% 100%,
+            rgba(255, 255, 255, 0.08),
+            transparent 55%
+          ),
+          linear-gradient(180deg, #060815 0%, var(--bg) 100%);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .wrap {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        padding: 28px 18px 14px;
+      }
+      .header-inner {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--accent), #3b82f6);
+        box-shadow: 0 12px 30px rgba(124, 92, 255, 0.25);
+        position: relative;
+        overflow: hidden;
+      }
+      .logo::after {
+        content: "";
+        position: absolute;
+        inset: -40% -40% auto auto;
+        width: 100px;
+        height: 100px;
+        transform: rotate(25deg);
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 0.2px;
+      }
+      .brand p {
+        margin: 2px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .pill {
+        font-size: 12px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        padding: 8px 10px;
+        border-radius: 999px;
+        backdrop-filter: blur(10px);
+      }
+      .link {
+        font-size: 12px;
+        color: var(--muted);
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+      }
+      .link:hover {
+        border-color: var(--border);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      main {
+        flex: 1;
+        padding: 6px 18px 28px;
+      }
+      .card {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .progress {
+        padding: 16px 18px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .bar {
+        flex: 1;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .bar > div {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), #3b82f6);
+        border-radius: 999px;
+        transition: width 240ms ease;
+      }
+      .step-meta {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .content {
+        padding: 18px;
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 18px;
+      }
+      @media (max-width: 860px) {
+        .content {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .panel {
+        background: rgba(0, 0, 0, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 18px;
+      }
+
+      .title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .title h2 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 0.2px;
+      }
+      .tag {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.78);
+        background: rgba(124, 92, 255, 0.15);
+        border: 1px solid rgba(124, 92, 255, 0.35);
+        padding: 6px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .subtitle {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 520px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .box {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 12px 12px;
+      }
+      .box h3 {
+        margin: 0 0 6px;
+        font-size: 13px;
+        letter-spacing: 0.2px;
+        color: rgba(255, 255, 255, 0.88);
+      }
+      .box p,
+      .box ul {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      .box ul {
+        padding-left: 18px;
+      }
+
+      .kpi {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .kpi .chip {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.82);
+        background: rgba(34, 197, 94, 0.12);
+        border: 1px solid rgba(34, 197, 94, 0.28);
+        padding: 7px 10px;
+        border-radius: 999px;
+      }
+
+      .list {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .nav {
+        position: sticky;
+        bottom: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 16, 32, 0) 0%,
+          rgba(11, 16, 32, 0.9) 35%,
+          rgba(11, 16, 32, 0.96) 100%
+        );
+        padding: 14px 18px 18px;
+      }
+      .nav-inner {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .btns {
+        display: flex;
+        gap: 10px;
+      }
+      button {
+        appearance: none;
+        border: 0;
+        padding: 11px 14px;
+        border-radius: 12px;
+        font-weight: 650;
+        letter-spacing: 0.2px;
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        transition: transform 120ms ease, background 120ms ease,
+          border-color 120ms ease, opacity 120ms ease;
+      }
+      button:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.11);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+      button:active {
+        transform: translateY(0px);
+      }
+      button.primary {
+        background: linear-gradient(135deg, var(--accent), #3b82f6);
+        border-color: rgba(124, 92, 255, 0.35);
+      }
+      button.primary:hover {
+        background: linear-gradient(135deg, #6d4dff, #2f7df6);
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+        transform: none !important;
+      }
+
+      .hint {
+        font-size: 12px;
+        color: var(--muted2);
+      }
+      kbd {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+        font-size: 11px;
+        padding: 2px 6px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 90px;
+        background: rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(10px);
+        padding: 10px 12px;
+        border-radius: 12px;
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 12px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease;
+      }
+      .toast.show {
+        opacity: 1;
+      }
+
+      /* Dashboard step: stack panels vertically (text above admin mock) */
+      #stepCard.dashboard-layout .content {
+        grid-template-columns: 1fr;
+      }
+
+      /* Simple builder mock (presentation, not admin) */
+      .b-wrap {
+        padding: 14px;
+      }
+      .b-hero {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .b-hero h4 {
+        margin: 0;
+      }
+      .b-hero h4 {
+        margin: 0;
+        font-size: 14px;
+        color: #202124;
+      }
+      .b-hero p {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: #5f6368;
+        line-height: 1.45;
+      }
+      .b-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: rgba(26, 115, 232, 0.10);
+        color: #174ea6;
+        border: 1px solid rgba(26, 115, 232, 0.18);
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .b-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 10px;
+      }
+      @media (max-width: 520px) {
+        .b-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .b-section-title {
+        margin: 0 0 8px;
+        font-size: 12px;
+        color: #202124;
+        font-weight: 800;
+      }
+      .b-themes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      @media (max-width: 720px) {
+        .b-themes {
+          grid-template-columns: 1fr;
+        }
+      }
+      .b-theme {
+        border: 1px solid rgba(32, 33, 36, 0.12);
+        border-radius: 12px;
+        background: #ffffff;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .b-theme .thumb {
+        height: 62px;
+        border-radius: 10px;
+        border: 1px solid rgba(32, 33, 36, 0.10);
+        background: linear-gradient(135deg, #f1f3f4, #ffffff);
+        position: relative;
+        overflow: hidden;
+      }
+      .b-theme .thumb::after {
+        content: "";
+        position: absolute;
+        inset: 10px 10px auto 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(26, 115, 232, 0.18);
+      }
+      .b-theme .thumb::before {
+        content: "";
+        position: absolute;
+        inset: 28px 10px 10px 10px;
+        border-radius: 8px;
+        background: rgba(60, 64, 67, 0.06);
+        border: 1px solid rgba(32, 33, 36, 0.06);
+      }
+      .b-theme .name {
+        font-size: 12px;
+        font-weight: 800;
+        color: #202124;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .b-theme .meta {
+        font-size: 11px;
+        color: #5f6368;
+        line-height: 1.45;
+      }
+      .b-radio {
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        border: 2px solid rgba(32, 33, 36, 0.24);
+        background: #ffffff;
+      }
+      .b-theme.selected {
+        border-color: rgba(26, 115, 232, 0.28);
+        box-shadow: 0 10px 22px rgba(26, 115, 232, 0.10);
+      }
+      .b-theme.selected .b-radio {
+        border-color: #1a73e8;
+        box-shadow: inset 0 0 0 3px #ffffff;
+        background: #1a73e8;
+      }
+      .b-steps {
+        border: 1px solid rgba(32, 33, 36, 0.12);
+        border-radius: 12px;
+        padding: 10px;
+        background: #ffffff;
+      }
+      .b-steps ol {
+        margin: 0;
+        padding-left: 18px;
+        color: #3c4043;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      .b-steps li {
+        margin: 6px 0;
+      }
+      .b-steps .hint {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #5f6368;
+      }
+      .b-phone {
+        border: 1px solid rgba(32, 33, 36, 0.12);
+        border-radius: 18px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+      .b-phone .bar {
+        height: 26px;
+        background: #f8f9fa;
+        border-bottom: 1px solid rgba(32, 33, 36, 0.10);
+      }
+      .b-phone .screen {
+        padding: 10px;
+      }
+      .b-phone .heroimg {
+        height: 78px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(26, 115, 232, 0.18), rgba(34, 197, 94, 0.12));
+        border: 1px solid rgba(32, 33, 36, 0.10);
+        margin-bottom: 10px;
+      }
+      .b-phone .h1 {
+        height: 10px;
+        width: 70%;
+        border-radius: 999px;
+        background: rgba(60, 64, 67, 0.14);
+        margin-bottom: 6px;
+      }
+      .b-phone .h2 {
+        height: 10px;
+        width: 55%;
+        border-radius: 999px;
+        background: rgba(60, 64, 67, 0.10);
+        margin-bottom: 10px;
+      }
+      .b-phone .chips {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .b-chip {
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(60, 64, 67, 0.06);
+        border: 1px solid rgba(32, 33, 36, 0.10);
+        color: #3c4043;
+      }
+      .b-item {
+        display: flex;
+        gap: 8px;
+        padding: 8px 0;
+        border-top: 1px solid rgba(32, 33, 36, 0.08);
+      }
+      .b-item:first-of-type {
+        border-top: 0;
+      }
+      .b-item .img {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        border: 1px solid rgba(32, 33, 36, 0.10);
+        background: linear-gradient(135deg, #e8eaed, #ffffff);
+      }
+      .b-item .txt {
+        flex: 1;
+      }
+      .b-item .t1 {
+        height: 10px;
+        width: 65%;
+        border-radius: 999px;
+        background: rgba(60, 64, 67, 0.14);
+        margin-bottom: 6px;
+      }
+      .b-item .t2 {
+        height: 10px;
+        width: 45%;
+        border-radius: 999px;
+        background: rgba(60, 64, 67, 0.10);
+      }
+      .b-cta {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .b-cta .small {
+        font-size: 11px;
+        color: #5f6368;
+      }
+      .b-cta .btn {
+        height: 32px;
+        padding: 0 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(26, 115, 232, 0.20);
+        background: #1a73e8;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      /* Compact marketing card (used in Website Builder step) */
+      .mkt {
+        padding: 16px;
+      }
+      .mkt-card {
+        border: 1px solid rgba(32, 33, 36, 0.12);
+        border-radius: 16px;
+        background: #ffffff;
+        padding: 16px;
+      }
+      .mkt-top {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 10px;
+      }
+      .mkt-left {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        min-width: 0;
+      }
+      .mkt-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        background: rgba(26, 115, 232, 0.12);
+        border: 1px solid rgba(26, 115, 232, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 900;
+        color: #174ea6;
+        flex: 0 0 auto;
+      }
+      .mkt-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 900;
+        color: #202124;
+      }
+      .mkt-desc {
+        margin: 6px 0 0;
+        font-size: 12px;
+        line-height: 1.45;
+        color: #5f6368;
+      }
+      .mkt-btn {
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(32, 33, 36, 0.16);
+        background: #ffffff;
+        color: #202124;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .mkt-mid {
+        margin-top: 12px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .mkt-pill {
+        font-size: 11px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #f1f3f4;
+        border: 1px solid rgba(32, 33, 36, 0.12);
+        color: #3c4043;
+        font-weight: 750;
+      }
+      .mkt-bottom {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      @media (max-width: 520px) {
+        .mkt-bottom {
+          grid-template-columns: 1fr;
+        }
+      }
+      .mkt-box {
+        border: 1px solid rgba(32, 33, 36, 0.10);
+        border-radius: 12px;
+        background: #ffffff;
+        padding: 12px;
+      }
+      .mkt-box h5 {
+        margin: 0 0 8px;
+        font-size: 12px;
+        color: #202124;
+      }
+      .mkt-box ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 12px;
+        color: #3c4043;
+        line-height: 1.55;
+      }
+      .mkt-preview {
+        border: 1px solid rgba(32, 33, 36, 0.10);
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(26, 115, 232, 0.16), rgba(34, 197, 94, 0.10));
+        height: 120px;
+        position: relative;
+        overflow: hidden;
+      }
+      .mkt-preview::after {
+        content: "";
+        position: absolute;
+        inset: auto 14px 14px 14px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      /* Ultra-compact builder headline (Step 1) */
+      .builder-hero {
+        padding: 8px 0 0;
+      }
+      .builder-hero h2 {
+        margin: 0 0 18px;
+        font-size: 26px;
+        line-height: 1.15;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        color: var(--text);
+      }
+      .builder-hero .intro {
+        margin: 0 0 20px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .builder-steps {
+        margin: 0;
+        padding-left: 0;
+        list-style: none;
+      }
+      .builder-steps li {
+        margin: 0 0 16px;
+        padding: 16px 18px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--text);
+        font-weight: 600;
+        position: relative;
+        padding-left: 54px;
+      }
+      .builder-steps li::before {
+        content: attr(data-step);
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 28px;
+        background: linear-gradient(135deg, var(--accent), #3b82f6);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 800;
+        color: white;
+      }
+      .builder-steps li .desc {
+        display: block;
+        margin-top: 6px;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--muted2);
+        line-height: 1.45;
+      }
+
+      .mini-builder {
+        padding: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .mini-card {
+        border: 1px solid rgba(17, 24, 39, 0.12);
+        border-radius: 18px;
+        background: #ffffff;
+        padding: 18px;
+        width: min(820px, 100%);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.10);
+      }
+      .mini-card h3 {
+        margin: 0 0 10px;
+        font-size: 32px;
+        line-height: 1.2;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: #202124;
+        text-align: center;
+        font-weight: 900;
+      }
+      .mini-card .price-tag {
+        text-align: center;
+        font-size: 20px;
+        font-weight: 700;
+        color: #1a73e8;
+        margin: 0 0 24px;
+        padding: 10px 20px;
+        background: linear-gradient(135deg, rgba(26, 115, 232, 0.10), rgba(34, 197, 94, 0.08));
+        border-radius: 12px;
+        display: inline-block;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .mini-card ol {
+        margin: 0;
+        padding-left: 22px;
+        color: #202124;
+        font-size: 15px;
+        line-height: 1.65;
+        font-weight: 500;
+      }
+      .mini-card li {
+        margin: 14px 0;
+      }
+      .mini-card li strong {
+        color: #1a73e8;
+        font-weight: 700;
+      }
+      .mini-card .integration-note {
+        margin-top: 24px;
+        padding: 16px 20px;
+        background: linear-gradient(135deg, rgba(124, 92, 255, 0.10), rgba(26, 115, 232, 0.08));
+        border: 1px solid rgba(124, 92, 255, 0.20);
+        border-radius: 12px;
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #3c4043;
+      }
+      .mini-card .integration-note strong {
+        color: #7c5cff;
+        font-weight: 700;
+      }
+      
+      /* See MENU & Order Button */
+      .see-menu-btn {
+        background: #fd5c02;
+        color: white;
+        border: none;
+        padding: 14px 40px;
+        font-size: 16px;
+        font-weight: 700;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(253, 92, 2, 0.25);
+        transition: all 0.2s ease;
+        letter-spacing: 0.3px;
+      }
+      .see-menu-btn:hover {
+        background: #e55302;
+        box-shadow: 0 6px 16px rgba(253, 92, 2, 0.35);
+        transform: translateY(-1px);
+      }
+      .see-menu-btn:active {
+        transform: scale(0.98);
+      }
+      
+      /* Menu Popup */
+      .menu-popup-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.75);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+      }
+      .menu-popup-overlay.active {
+        display: flex;
+      }
+      .menu-popup {
+        background: white;
+        border-radius: 24px;
+        max-width: 900px;
+        width: 90vw;
+        max-height: 85vh;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-direction: column;
+      }
+      .menu-hero {
+        height: 180px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+      .menu-hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 100%);
+      }
+      .menu-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.95);
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      .menu-close:hover {
+        background: white;
+        transform: scale(1.1);
+      }
+      .menu-content {
+        padding: 24px;
+        overflow-y: auto;
+      }
+      .menu-title {
+        font-size: 28px;
+        font-weight: 900;
+        margin: 0 0 8px;
+        color: #202124;
+      }
+      .menu-subtitle {
+        color: #5f6368;
+        margin: 0 0 24px;
+        font-size: 14px;
+      }
+      .menu-categories {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 24px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+      .menu-category {
+        padding: 8px 20px;
+        border-radius: 999px;
+        border: 2px solid #e8eaed;
+        background: white;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s;
+      }
+      .menu-category:hover {
+        border-color: #22c55e;
+        color: #16a34a;
+      }
+      .menu-category.active {
+        background: #22c55e;
+        color: white;
+        border-color: #22c55e;
+      }
+      .menu-items {
+        display: grid;
+        gap: 16px;
+      }
+      .menu-item {
+        display: flex;
+        gap: 16px;
+        padding: 16px;
+        border: 1px solid #e8eaed;
+        border-radius: 16px;
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+      .menu-item:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border-color: #22c55e;
+      }
+      .menu-item-img {
+        width: 100px;
+        height: 100px;
+        border-radius: 12px;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .menu-item-info {
+        flex: 1;
+      }
+      .menu-item-name {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 4px;
+        color: #202124;
+      }
+      .menu-item-desc {
+        font-size: 13px;
+        color: #5f6368;
+        margin: 0 0 8px;
+        line-height: 1.5;
+      }
+      .menu-item-price {
+        font-size: 20px;
+        font-weight: 800;
+        color: #22c55e;
+      }
+      
+      .mini-demo {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(32, 33, 36, 0.10);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        align-items: start;
+      }
+      @media (max-width: 520px) {
+        .mini-demo {
+          grid-template-columns: 1fr;
+        }
+      }
+      .mini-demo h4 {
+        margin: 0 0 8px;
+        font-size: 12px;
+        color: #202124;
+      }
+      .mini-pills {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .mini-pill {
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(32, 33, 36, 0.14);
+        background: #ffffff;
+        color: #202124;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .mini-pill.active {
+        border-color: rgba(255, 106, 0, 0.42);
+        background: rgba(255, 106, 0, 0.12);
+        color: #b54700;
+      }
+      .mini-preview {
+        border: 1px solid rgba(32, 33, 36, 0.12);
+        border-radius: 14px;
+        height: 108px;
+        background: linear-gradient(135deg, rgba(26, 115, 232, 0.18), rgba(34, 197, 94, 0.10));
+        position: relative;
+        overflow: hidden;
+      }
+      .mini-preview::after {
+        content: "";
+        position: absolute;
+        inset: auto 14px 14px 14px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.75);
+      }
+      .mini-sub {
+        margin-top: 8px;
+        font-size: 11px;
+        color: #5f6368;
+      }
+
+      /* -------------------------------------------------------
+         Google-like (Material-ish) mock UI for restaurant admin
+         (used only on Dashboard step)
+      -------------------------------------------------------- */
+      .gapp {
+        background: #ffffff;
+        color: #202124;
+        border-radius: 14px;
+        border: 1px solid rgba(32, 33, 36, 0.12);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+      }
+      .g-topbar {
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        border-bottom: 1px solid rgba(32, 33, 36, 0.12);
+        background: #ffffff;
+      }
+      .g-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .t2d-logo {
+        height: 34px;
+        width: auto;
+        display: block;
+      }
+      .g-dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: #1a73e8;
+      }
+      .g-brand .name {
+        font-size: 13px;
+        font-weight: 650;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 240px;
+      }
+      .g-search {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        padding: 0 10px;
+      }
+      .g-search input {
+        width: min(420px, 100%);
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid rgba(32, 33, 36, 0.16);
+        background: #f1f3f4;
+        padding: 0 12px;
+        font-size: 12px;
+        outline: none;
+      }
+      .g-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .g-btn {
+        height: 32px;
+        padding: 0 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(32, 33, 36, 0.16);
+        background: #ffffff;
+        color: #202124;
+        font-size: 12px;
+        font-weight: 650;
+      }
+      .g-btn.primary {
+        background: #ff6a00;
+        color: #ffffff;
+        border-color: rgba(255, 106, 0, 0.32);
+      }
+      .g-btn.primary:hover {
+        filter: brightness(1.03);
+      }
+
+      .g-crumb {
+        font-size: 12px;
+        color: #5f6368;
+        white-space: nowrap;
+      }
+
+      /* Match Time2Dine marketing site vibe (Step 1 builder card) */
+      #rightAdminMock .gapp {
+        border-radius: 18px;
+        border-color: rgba(17, 24, 39, 0.10);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16);
+      }
+      #rightAdminMock .g-topbar {
+        height: 68px;
+        padding: 0 18px;
+        border-bottom-color: rgba(17, 24, 39, 0.08);
+      }
+      #rightAdminMock .g-crumb {
+        color: #6b7280;
+        font-weight: 700;
+      }
+      #rightAdminMock .g-btn {
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 12px;
+        border-color: rgba(17, 24, 39, 0.14);
+        font-weight: 800;
+      }
+
+      .g-stepper {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .g-step {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #f1f3f4;
+        border: 1px solid rgba(32, 33, 36, 0.12);
+        color: #3c4043;
+        font-size: 12px;
+        font-weight: 650;
+      }
+      .g-step .n {
+        width: 18px;
+        height: 18px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 800;
+        background: rgba(60, 64, 67, 0.12);
+        color: #3c4043;
+      }
+      .g-step.done {
+        background: rgba(34, 197, 94, 0.10);
+        border-color: rgba(34, 197, 94, 0.18);
+        color: #137333;
+      }
+      .g-step.done .n {
+        background: rgba(34, 197, 94, 0.18);
+        color: #137333;
+      }
+      .g-step.active {
+        background: rgba(26, 115, 232, 0.10);
+        border-color: rgba(26, 115, 232, 0.20);
+        color: #174ea6;
+      }
+      .g-step.active .n {
+        background: rgba(26, 115, 232, 0.18);
+        color: #174ea6;
+      }
+
+      .g-body {
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        min-height: 420px;
+      }
+      @media (max-width: 860px) {
+        .g-body {
+          grid-template-columns: 1fr;
+        }
+        .g-sidebar {
+          display: none;
+        }
+      }
+      .g-sidebar {
+        background: #f8f9fa;
+        border-right: 1px solid rgba(32, 33, 36, 0.12);
+        padding: 10px;
+      }
+      .g-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .g-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 12px;
+        color: #3c4043;
+        border: 1px solid transparent;
+      }
+      .g-item .ic {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background: rgba(60, 64, 67, 0.35);
+      }
+      .g-item.active {
+        background: rgba(26, 115, 232, 0.10);
+        border-color: rgba(26, 115, 232, 0.22);
+        color: #174ea6;
+      }
+      .g-item.active .ic {
+        background: #1a73e8;
+      }
+
+      .g-main {
+        padding: 12px;
+        background: #ffffff;
+      }
+      .g-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .g-title h4 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: #202124;
+      }
+      .g-title .meta {
+        font-size: 11px;
+        color: #5f6368;
+        white-space: nowrap;
+      }
+      .g-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      @media (max-width: 520px) {
+        .g-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .g-card {
+        border: 1px solid rgba(32, 33, 36, 0.12);
+        border-radius: 12px;
+        padding: 10px;
+        background: #ffffff;
+      }
+      .g-card h5 {
+        margin: 0 0 8px;
+        font-size: 12px;
+        color: #202124;
+      }
+      .g-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .g-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .g-field label {
+        font-size: 11px;
+        color: #5f6368;
+      }
+      .g-field input,
+      .g-field textarea {
+        border: 1px solid rgba(32, 33, 36, 0.16);
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 12px;
+        outline: none;
+        background: #ffffff;
+      }
+      .g-field textarea {
+        resize: none;
+        height: 64px;
+      }
+      .g-drop {
+        border: 1px dashed rgba(32, 33, 36, 0.22);
+        background: #f8f9fa;
+        border-radius: 12px;
+        height: 88px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #5f6368;
+        font-size: 12px;
+      }
+      .g-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      .g-table th,
+      .g-table td {
+        text-align: left;
+        padding: 8px 6px;
+        border-bottom: 1px solid rgba(32, 33, 36, 0.10);
+        vertical-align: top;
+      }
+      .g-table th {
+        font-size: 11px;
+        color: #5f6368;
+        font-weight: 700;
+      }
+      .g-pill {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(26, 115, 232, 0.10);
+        color: #174ea6;
+        border: 1px solid rgba(26, 115, 232, 0.18);
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .g-img {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #e8eaed, #f8f9fa);
+        border: 1px solid rgba(32, 33, 36, 0.12);
+      }
+      .g-checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        color: #3c4043;
+        font-size: 12px;
+      }
+      .g-checks span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .g-checks i {
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        border: 1px solid rgba(32, 33, 36, 0.20);
+        background: #ffffff;
+        display: inline-block;
+      }
+
+      .g-footer {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(32, 33, 36, 0.10);
+      }
+      .g-note {
+        font-size: 11px;
+        color: #5f6368;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="header-inner">
+          <div class="brand" aria-label="Time2Dine">
+            <div class="logo" aria-hidden="true"></div>
+            <div>
+              <h1>Time2Dine – Prezentare funcții</h1>
+              <p>Explicăm pe rând ce face fiecare modul, pe înțelesul tuturor.</p>
+            </div>
+          </div>
+          <div class="top-actions">
+            <div class="pill" id="sourcePill">Sursă: prezentare</div>
+            <a class="link" href="#"
+              onclick="navigator.clipboard?.writeText(location.href); return false;"
+              >Copiază link</a
+            >
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="card" id="stepCard" aria-label="Prezentare pe pași">
+          <div class="progress">
+            <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
+            <div class="step-meta" id="stepMeta">Pas 1 / 1</div>
+          </div>
+
+          <div class="content">
+            <div class="panel">
+              <div id="leftDefault">
+                <div class="title">
+                  <h2 id="stepTitle">Titlu</h2>
+                  <span class="tag" id="stepTag">Modul</span>
+                </div>
+                <p class="subtitle" id="stepSubtitle">Descriere scurtă.</p>
+
+                <div class="grid-2">
+                  <div class="box">
+                    <h3>Pentru client</h3>
+                    <ul class="list" id="forCustomer"></ul>
+                  </div>
+                  <div class="box">
+                    <h3>Pentru restaurant</h3>
+                    <ul class="list" id="forBusiness"></ul>
+                  </div>
+                </div>
+
+                <div class="kpi" id="kpis" aria-label="Beneficii cheie"></div>
+              </div>
+
+              <div id="leftBuilder" class="builder-hero" style="display: none">
+                <h2 id="leftBuilderTitle">TIME2DINE – WEBSITE BUILDER FOR RESTAURANTS</h2>
+              </div>
+            </div>
+
+            <div class="panel" id="rightPanel">
+              <div id="rightDefault">
+                <div class="box" style="margin-bottom: 12px">
+                  <h3>Exemple de unde se folosește</h3>
+                  <ul class="list" id="examples"></ul>
+                </div>
+                <div class="box">
+                  <h3>Ce intră în MVP</h3>
+                  <ul class="list" id="mvp"></ul>
+                </div>
+              </div>
+
+              <div id="rightAdminMock" style="display: none">
+                <div class="gapp" aria-label="Website Builder for Restaurants (prezentare)">
+                  <div class="g-topbar">
+                    <div class="g-brand">
+                      <img class="t2d-logo" src="full-logo.png" alt="time2dine" />
+                    </div>
+                    <div class="g-crumb" aria-hidden="true" id="mockTopHint">Gata în ~5 minute</div>
+                    <div class="g-actions">
+                      <button class="g-btn" id="builderSeeDemoBtn" type="button">Vezi demo</button>
+                      <button class="g-btn primary" type="button">Register</button>
+                    </div>
+                  </div>
+
+                  <div class="b-wrap">
+                    <div class="mini-builder" aria-label="Prezentare ultra-scurtă">
+                      <div class="mini-card">
+                        <h3 id="mockCardTitle">Website Builder</h3>
+                        <div class="price-tag" id="mockCardPrice">Abonament 9$ / lună</div>
+                        <ol aria-label="pași" id="mockCardSteps">
+                          <li><strong>Alegi un design</strong> (2–3 theme-uri moderne disponibile)</li>
+                          <li><strong>Adaugi meniul</strong> (categorii, produse, prețuri, alergeni)</li>
+                          <li><strong>Publici</strong> și primești link-ul tău – gata de folosit!</li>
+                        </ol>
+                        <div class="integration-note" id="mockCardNote">
+                          ✨ Integrat cu Ecosistemul <strong>"Time 2 Dine Ordering & Reservation WIDGET"</strong>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="nav" role="navigation" aria-label="Navigare pași">
+        <div class="nav-inner">
+          <div class="hint">
+            Taste rapide: <kbd>←</kbd> / <kbd>→</kbd> sau <kbd>Backspace</kbd> /
+            <kbd>Enter</kbd>
+          </div>
+          <div class="btns">
+            <button id="backBtn" type="button">Back</button>
+            <button id="nextBtn" type="button" class="primary">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script>
+      const steps = [
+        {
+          tag: "Ordering & Reservation",
+          mock: "widget",
+          title: "Time 2 Dine Ordering & Reservation WIDGET",
+          subtitle:
+            "Soluția completă pentru comenzi online și rezervări. Clienții tăi pot comanda sau rezerva din orice canal: Google, Facebook, Instagram, TikTok, site-ul tău sau QR code.",
+          forCustomer: [
+            "Comandă rapidă din orice device (mobil, desktop, tabletă)",
+            "Meniu clar cu poze, prețuri, alergeni",
+            "Rezervări online simple și rapide",
+            "Tracking comenzi în timp real",
+          ],
+          forBusiness: [
+            "Primești comenzi direct, fără comision către terți",
+            "Integrabil peste tot: Google, Social Media, Website, QR",
+            "Dashboard pentru gestionarea comenzilor și rezervărilor",
+            "Raportare completă: vânzări, produse populare, surse",
+          ],
+          kpis: ["Vânzări directe", "Zero comisioane", "Multi-canal"],
+          examples: [
+            "Link în Google Business Profile",
+            "Buton pe Facebook Page",
+            "QR pe masă pentru comandă",
+            "Link în bio (Instagram/TikTok)",
+            "Widget pe site-ul propriu",
+          ],
+          mvp: [
+            "Ordering: Delivery, Pickup, Dine-in",
+            "Rezervări cu confirmare automată",
+            "Integrare multi-canal",
+            "Dashboard comenzi & rezervări",
+            "Raportare și analytics",
+          ],
+        },
+        {
+          tag: "Website Builder",
+          mock: "builder",
+          title: "Website builder pentru restaurante (gata în 5 minute)",
+          subtitle:
+            "Alegi o temă, îți pui meniul (categorii + produse) și ai o pagină gata de folosit.",
+          forCustomer: [
+            "Meniu simplu, ușor de folosit",
+            "Poze + prețuri clare",
+            "Alergeni vizibili",
+          ],
+          forBusiness: [
+            "Alegi tema (2–3 opțiuni)",
+            "Adaugi categorii + produse",
+            "Publici și primești link-ul",
+          ],
+          kpis: ["Gata în 5 minute", "Simplu", "Arată profesional"],
+          examples: [
+            "Meniu pentru Google/Instagram/Ads",
+            "QR pentru masă sau pliante",
+          ],
+          mvp: [
+            "2–3 teme",
+            "Categorii + produse (poză, preț, descriere, alergeni)",
+            "Preview + publicare",
+          ],
+        },
+        {
+          tag: "Promoții Standard",
+          mock: "promo-standard",
+          title: "Modul de promoții standard",
+          subtitle:
+            "Promoții simple pentru prima comandă - perfect pentru a atrage clienți noi. Configurezi rapid reduceri pentru clienți noi fără costuri suplimentare.",
+          forCustomer: [
+            "Reducere la prima comandă",
+            "Ofertă clară și simplă de înțeles",
+            "Se aplică automat la checkout",
+          ],
+          forBusiness: [
+            "Configurezi reducere pentru prima comandă",
+            "Atrage clienți noi cu oferte speciale",
+            "Simplu de configurat, fără complicații",
+            "Tracking câți clienți noi au folosit promoția",
+          ],
+          kpis: ["Atrage clienți noi", "Crește conversia", "Gratuit"],
+          examples: [
+            "Prima comandă: -15%",
+            "Livrare gratuită la prima comandă",
+            "Prima comandă: -10$ reducere",
+            "Prima comandă: desert gratis",
+          ],
+          mvp: [
+            "Reducere procentuală sau fixă",
+            "Livrare gratuită la prima comandă",
+            "Produs gratuit la prima comandă",
+            "Raportare comenzi din promoție",
+          ],
+        },
+        {
+          tag: "Promoții Avansat",
+          mock: "promo-advanced",
+          title: "Modul de promoții avansat",
+          subtitle:
+            "Sistem complet de promoții automate: Happy Hour programabil, cupoane bazate pe loialitate, upselling inteligent și oferte configurabile. Totul se aplică automat la comandă.",
+          forCustomer: [
+            "Reduceri automate și cupoane personalizate",
+            "Sugestii inteligente (upsell/cross-sell)",
+            "Produse gratuite după cumărături",
+            "Oferte speciale vizibile instant",
+          ],
+          forBusiness: [
+            "Happy Hour programabil pe zile specifice",
+            "Cupoane automate bazate pe loialitate (>5 comenzi = reducere)",
+            "Produs gratuit peste sumă minimă (configurabil)",
+            "Upselling & cross-selling automat",
+            "Oferte configurabile (ex: 2 ciorbe = băutură gratis)",
+          ],
+          kpis: ["Crește valoarea medie a comenzii", "Fidelizează automat clienții", "Vinde mai mult cu upselling"],
+          examples: [
+            "Happy hour: -20% Marți/Joi între 15:00-17:00",
+            "Cupon automat: >5 comenzi = 5$ reducere",
+            "Desert gratis peste 20$ comandă",
+            "Upsell: Pizza mare pentru +2$?",
+            "Ofertă: 2 ciorbe = băutură gratis",
+          ],
+          mvp: [
+            "Happy Hour pe zile/ore specifice",
+            "Cupoane automate după X comenzi",
+            "Produs gratuit peste suma Y",
+            "Upselling & cross-selling configurabil",
+            "Oferte combo personalizabile",
+          ],
+        },
+        {
+          tag: "Widget & Link",
+          title: "Buton integrabil peste tot (Ordering / Reservation)",
+          subtitle:
+            "Oriunde vede clientul restaurantul, să poată comanda sau rezerva imediat, dintr-un singur click.",
+          forCustomer: [
+            "Intră direct în meniu/rezervare",
+            "Mai puține ecrane, mai puține bătăi de cap",
+            "Funcționează perfect pe mobil",
+          ],
+          forBusiness: [
+            "Vânzi direct din Google / Social / Ads",
+            "Poți măsura ce canal aduce comenzi",
+            "Branding unitar (același look & feel)",
+          ],
+          kpis: ["Vinde din Ads", "Tracking pe surse", "Setup rapid"],
+          examples: [
+            "Google Business Profile → Website",
+            "Facebook Page button “Order Now”",
+            "Link în bio (Instagram/TikTok)",
+            "QR la masă",
+          ],
+          mvp: ["Link unic", "Pagină meniu rapidă", "Raport pe surse"],
+        },
+        {
+          tag: "Website",
+          title: "Generator de website (2–3 șabloane)",
+          subtitle:
+            "Pentru locațiile fără site: alegi un șablon, pui logo și textele, iar site-ul e gata de folosit.",
+          forCustomer: [
+            "Informații clare (program, locație, contact)",
+            "Acces rapid la meniu și comandă",
+          ],
+          forBusiness: [
+            "Site modern fără costuri mari",
+            "Actualizezi singur programul/meniul",
+            "Buton mare “Comandă/Rezervă”",
+          ],
+          kpis: ["Site în 10 minute", "Mobile-first", "SEO de bază"],
+          examples: ["Restaurante noi", "Food-trucks", "Cafenele de cartier"],
+          mvp: [
+            "Alegi șablonul",
+            "Date de contact + program",
+            "Integrare meniu/CTA",
+          ],
+        },
+        {
+          tag: "Print & QR",
+          title: "Generator de pliante / materiale print cu QR",
+          subtitle:
+            "Creezi rapid flyere, stickere sau mini-meniuri care trimit direct la comandă.",
+          forCustomer: [
+            "Scanează și comandă instant",
+            "Ajunge direct la meniul locației",
+          ],
+          forBusiness: [
+            "Promoții offline care aduc comenzi online",
+            "Materiale consistente cu brandul",
+            "Campanii ușor de repetat (aceeași rețetă)",
+          ],
+          kpis: ["Offline → Online", "Recomenzi", "Campanii rapide"],
+          examples: ["Flyer în pungi", "Sticker pe cutii", "QR pe masă"],
+          mvp: ["2–3 template-uri", "QR + ofertă", "Export PDF"],
+        },
+        {
+          tag: "Livrare",
+          title: "Zone de livrare desenate + taxe per zonă",
+          subtitle:
+            "Restaurantul își definește zonele și costurile, iar clientul vede imediat dacă se livrează la adresa lui.",
+          forCustomer: [
+            "Știe pe loc dacă adresa e în livrare",
+            "Vede taxa și minimul de comandă",
+          ],
+          forBusiness: [
+            "Controlezi costurile și timpii de livrare",
+            "Eviți comenzi “în afara zonei”",
+            "Poți avea reguli diferite pe cartiere",
+          ],
+          kpis: ["Mai puține anulări", "Costuri controlate", "Claritate pentru client"],
+          examples: ["Orașe mari", "Zone cu trafic", "Livrare proprie"],
+          mvp: ["Zone + taxă", "Minim comandă", "Verificare adresă"],
+        },
+        {
+          tag: "Bonuri",
+          title: "Bon de comandă personalizat + tipărire 2 exemplare",
+          subtitle:
+            "Bonurile arată cum vrei tu: unul pentru bucătărie și unul pentru livrare/client.",
+          forCustomer: [
+            "Comandă clară, fără confuzii",
+            "Detalii utile (notițe, produse, total)",
+          ],
+          forBusiness: [
+            "Flux mai rapid în bucătărie",
+            "Mai puține erori de pregătire/livrare",
+            "Format potrivit pentru orice tip de locație",
+          ],
+          kpis: ["Rapiditate", "Claritate", "Mai puține greșeli"],
+          examples: ["Bucătărie + bar", "Delivery", "Pickup"],
+          mvp: ["Model bon", "2 exemplare", "Notițe vizibile"],
+        },
+        {
+          tag: "Bucătărie",
+          title: "Ecran bucătărie: Nou / În pregătire / Gata",
+          subtitle:
+            "Bucătăria are un ecran simplu cu comenzile și starea lor, fără telefoane și hârtii.",
+          forCustomer: ["Primește status corect", "Timp de așteptare mai predictibil"],
+          forBusiness: [
+            "Prioritizezi comenzile ușor",
+            "Coordonare mai bună în orele aglomerate",
+            "Reduci stresul și haosul",
+          ],
+          kpis: ["Ordine", "Viteză", "Mai puțin haos"],
+          examples: ["Tablete în bucătărie", "Ecran la pass", "Linii multiple de preparare"],
+          mvp: ["3 coloane", "Schimbare status", "Evidențiere întârzieri"],
+        },
+        {
+          tag: "Curieri",
+          title: "Interfață delivery: ridicare confirmată + status livrare",
+          subtitle:
+            "Curierii văd comenzile în timp real și confirmă ridicarea, ca să existe trasabilitate.",
+          forCustomer: ["Status livrare clar", "Mai puține întârzieri neanunțate"],
+          forBusiness: [
+            "Știi cine a ridicat comanda și când",
+            "Mai puține dispute și confuzii",
+            "Coordonare mai bună la orele de vârf",
+          ],
+          kpis: ["Trasabilitate", "Responsabilitate", "Livrări mai line"],
+          examples: ["Livrare proprie", "Mai mulți șoferi", "Zone mari"],
+          mvp: ["Listă comenzi", "Confirmare ridicare", "Status în livrare/livrat"],
+        },
+        {
+          tag: "POS",
+          title: "Comenzi + POS: fără reintroducere manuală",
+          subtitle:
+            "Scopul este ca personalul să nu mai copieze comenzile în alte sisteme și să lucreze mai repede.",
+          forCustomer: [
+            "Comanda ajunge rapid în flux",
+            "Mai puține greșeli de preluare",
+          ],
+          forBusiness: [
+            "Economisești timp în fiecare zi",
+            "Reduci erorile la produse și totaluri",
+            "Rapoarte mai clare pe vânzări",
+          ],
+          kpis: ["Timp salvat", "Mai puține erori", "Flux consistent"],
+          examples: ["Restaurante cu volum mare", "Lanțuri", "Locații cu staff redus"],
+          mvp: ["Trimitere comenzi în fluxul de lucru", "Mapare meniu", "Rapoarte"],
+        },
+        {
+          tag: "Hotel",
+          title: "Room service (hotel): comandă simplă, din cameră",
+          subtitle:
+            "O versiune dedicată pentru hoteluri, ca oaspetele să comande rapid din cameră, cu meniu și status.",
+          forCustomer: [
+            "Scanează și comandă din cameră",
+            "Alege ora livrării",
+            "Primește statusul comenzii",
+          ],
+          forBusiness: [
+            "Meniu room-service separat și ușor de actualizat",
+            "Mai multă vânzare fără apeluri la recepție",
+            "Raportare pe perioade și produse",
+          ],
+          kpis: ["Upsell", "Confort", "Mai puține apeluri"],
+          examples: ["QR în cameră", "Link pe Wi‑Fi", "Meniu pe cardul camerei"],
+          mvp: ["Meniu room-service", "Comandă + status", "Raport simplu"],
+        },
+      ];
+
+      const el = (id) => document.getElementById(id);
+      const barFill = el("barFill");
+      const stepMeta = el("stepMeta");
+      const backBtn = el("backBtn");
+      const nextBtn = el("nextBtn");
+      const toast = el("toast");
+
+      const stepTitle = el("stepTitle");
+      const stepTag = el("stepTag");
+      const stepSubtitle = el("stepSubtitle");
+      const forCustomer = el("forCustomer");
+      const forBusiness = el("forBusiness");
+      const examples = el("examples");
+      const mvp = el("mvp");
+      const kpis = el("kpis");
+      const sourcePill = el("sourcePill");
+      const rightDefault = el("rightDefault");
+      const rightAdminMock = el("rightAdminMock");
+      const stepCard = el("stepCard");
+      const leftDefault = el("leftDefault");
+      const leftBuilder = el("leftBuilder");
+      const builderThemePills = el("builderThemePills");
+      const builderThemeHint = el("builderThemeHint");
+      const builderPreview = el("builderPreview");
+      const builderSeeDemoBtn = el("builderSeeDemoBtn");
+
+      const builderThemes = {
+        clean: {
+          name: "Clean",
+          gradient:
+            "linear-gradient(135deg, rgba(26, 115, 232, 0.18), rgba(34, 197, 94, 0.10))",
+        },
+        bold: {
+          name: "Bold",
+          gradient:
+            "linear-gradient(135deg, rgba(239, 68, 68, 0.20), rgba(26, 115, 232, 0.10))",
+        },
+        classic: {
+          name: "Classic",
+          gradient:
+            "linear-gradient(135deg, rgba(124, 92, 255, 0.18), rgba(26, 115, 232, 0.10))",
+        },
+      };
+      let builderDemoReady = false;
+      let builderThemeKey = "clean";
+
+      function setBuilderTheme(key, { toastMsg } = {}) {
+        if (!builderThemes[key]) return;
+        builderThemeKey = key;
+
+        if (builderThemePills) {
+          for (const btn of builderThemePills.querySelectorAll("button[data-theme]")) {
+            btn.classList.toggle("active", btn.dataset.theme === key);
+          }
+        }
+        if (builderThemeHint) {
+          builderThemeHint.textContent = `Tema selectată: ${builderThemes[key].name}`;
+        }
+        if (builderPreview) {
+          builderPreview.style.background = builderThemes[key].gradient;
+        }
+        if (toastMsg) showToast(toastMsg);
+      }
+
+      function initBuilderDemo() {
+        if (builderDemoReady) return;
+        if (!builderThemePills || !builderThemeHint || !builderPreview) return;
+
+        builderThemePills.addEventListener("click", (e) => {
+          const t = e.target?.closest?.("button[data-theme]");
+          if (!t) return;
+          setBuilderTheme(t.dataset.theme, { toastMsg: `Tema: ${builderThemes[t.dataset.theme].name}` });
+        });
+
+        if (builderSeeDemoBtn) {
+          builderSeeDemoBtn.addEventListener("click", () => {
+            const order = ["clean", "bold", "classic"];
+            let i = 0;
+            showToast("Demo: schimbăm tema…");
+            const it = window.setInterval(() => {
+              setBuilderTheme(order[i % order.length]);
+              i += 1;
+              if (i >= 6) window.clearInterval(it);
+            }, 450);
+          });
+        }
+
+        setBuilderTheme(builderThemeKey);
+        builderDemoReady = true;
+      }
+
+      function parseQuery() {
+        const p = new URLSearchParams(location.search);
+        const src = p.get("src");
+        const start = p.get("step");
+        return {
+          src: src || "prezentare",
+          startStep: start ? Number(start) : null,
+        };
+      }
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add("show");
+        window.clearTimeout(showToast._t);
+        showToast._t = window.setTimeout(() => toast.classList.remove("show"), 1400);
+      }
+
+      function setList(ul, items) {
+        ul.innerHTML = "";
+        for (const t of items) {
+          const li = document.createElement("li");
+          li.textContent = t;
+          ul.appendChild(li);
+        }
+      }
+
+      function setChips(container, items) {
+        container.innerHTML = "";
+        for (const t of items) {
+          const span = document.createElement("span");
+          span.className = "chip";
+          span.textContent = t;
+          container.appendChild(span);
+        }
+      }
+
+      function initWidgetDemo() {
+        const mockCardTitle = document.getElementById("mockCardTitle");
+        const mockCardPrice = document.getElementById("mockCardPrice");
+        const mockCardSteps = document.getElementById("mockCardSteps");
+        const mockCardNote = document.getElementById("mockCardNote");
+        const mockTopHint = document.getElementById("mockTopHint");
+        const leftBuilderTitle = document.getElementById("leftBuilderTitle");
+
+        if (mockCardTitle) mockCardTitle.textContent = "Ordering & Reservation WIDGET";
+        if (mockCardPrice) {
+          mockCardPrice.innerHTML = `<button class="see-menu-btn" onclick="openMenuPopup()">See Menu & Order</button>`;
+          mockCardPrice.style.background = 'transparent';
+          mockCardPrice.style.padding = '0';
+        }
+        if (mockTopHint) mockTopHint.textContent = "Vinde direct, fără comisioane";
+        if (leftBuilderTitle) leftBuilderTitle.textContent = "TIME2DINE – ORDERING & RESERVATION WIDGET";
+
+        if (mockCardSteps) {
+          mockCardSteps.innerHTML = `
+            <li><strong>Comandă Online</strong> – Clienții comandă direct din orice canal: Delivery, Pickup sau Dine-in</li>
+            <li><strong>Rezervări</strong> – Sistem de rezervări cu confirmare automată și notificări</li>
+            <li><strong>Multi-canal</strong> – Integrabil peste tot: Google Business, Facebook, Instagram, TikTok, Website, QR</li>
+            <li><strong>Dashboard complet</strong> – Gestionezi toate comenzile și rezervările dintr-un singur loc</li>
+            <li><strong>Zero comisioane</strong> – Fără costuri per comandă, toate veniturile sunt ale tale</li>
+          `;
+        }
+
+        if (mockCardNote) {
+          mockCardNote.innerHTML = `
+            ✨ Baza platformei <strong>Time 2 Dine</strong> – Toate celelalte module se integrează cu acest widget
+          `;
+        }
+      }
+
+      function initPromoStandardDemo() {
+        const mockCardTitle = document.getElementById("mockCardTitle");
+        const mockCardPrice = document.getElementById("mockCardPrice");
+        const mockCardSteps = document.getElementById("mockCardSteps");
+        const mockCardNote = document.getElementById("mockCardNote");
+        const mockTopHint = document.getElementById("mockTopHint");
+        const leftBuilderTitle = document.getElementById("leftBuilderTitle");
+
+        if (mockCardTitle) mockCardTitle.textContent = "Modul de Promoții Standard";
+        if (mockCardPrice) mockCardPrice.textContent = "GRATUIT";
+        if (mockTopHint) mockTopHint.textContent = "Atrage clienți noi fără costuri";
+        if (leftBuilderTitle) leftBuilderTitle.textContent = "TIME2DINE – MODUL DE PROMOȚII STANDARD";
+
+        if (mockCardSteps) {
+          mockCardSteps.innerHTML = `
+            <li><strong>Reducere la prima comandă</strong> – Configurezi procentaj (ex: -15%) sau sumă fixă (ex: -10$) pentru clienți noi</li>
+            <li><strong>Livrare gratuită</strong> – Poți oferi livrare gratuită pentru prima comandă</li>
+            <li><strong>Produs gratuit</strong> – Desert sau băutură gratuită la prima comandă</li>
+            <li><strong>Tracking automat</strong> – Vezi câți clienți noi au folosit promoția și au comandat</li>
+          `;
+        }
+
+        if (mockCardNote) {
+          mockCardNote.innerHTML = `
+            ✨ Inclus GRATUIT – Se aplică automat în <strong>"Time 2 Dine Ordering & Reservation WIDGET"</strong>
+          `;
+        }
+      }
+
+      function initPromoAdvancedDemo() {
+        const mockCardTitle = document.getElementById("mockCardTitle");
+        const mockCardPrice = document.getElementById("mockCardPrice");
+        const mockCardSteps = document.getElementById("mockCardSteps");
+        const mockCardNote = document.getElementById("mockCardNote");
+        const mockTopHint = document.getElementById("mockTopHint");
+        const leftBuilderTitle = document.getElementById("leftBuilderTitle");
+
+        if (mockCardTitle) mockCardTitle.textContent = "Modul de Promoții Avansat";
+        if (mockCardPrice) mockCardPrice.textContent = "5$ / lună";
+        if (mockTopHint) mockTopHint.textContent = "Creează promoții avansate în câteva minute";
+        if (leftBuilderTitle) leftBuilderTitle.textContent = "TIME2DINE – MODUL DE PROMOȚII AVANSAT";
+
+        if (mockCardSteps) {
+          mockCardSteps.innerHTML = `
+            <li><strong>Happy Hour programabil</strong> – Configurezi reduceri automate pentru zile și ore specifice (ex: -20% Marți și Joi între 15:00-17:00)</li>
+            <li><strong>Cupoane automate</strong> – Generezi cupoane bazate pe loialitate (ex: client cu >5 comenzi primește automat 5$ reducere) – totul configurabil</li>
+            <li><strong>Produs gratuit</strong> – Desert sau orice produs gratuit peste o sumă minimă (ex: desert gratis peste 20$) – valori ajustabile</li>
+            <li><strong>Upselling & Cross-selling</strong> – Sugestii automate (ex: "Vrei variantă mai mare pentru +2$?" sau "Adaugă sos?") când clientul alege produse</li>
+            <li><strong>Oferte speciale configurabile</strong> – Creezi combinații (ex: 2 ciorbe = băutură gratuită, Buy 2 Get 1 Free) – totul personalizabil</li>
+          `;
+        }
+
+        if (mockCardNote) {
+          mockCardNote.innerHTML = `
+            ✨ Se aplică automat în <strong>"Time 2 Dine Ordering & Reservation WIDGET"</strong> – clientul vede promoțiile la comandă
+          `;
+        }
+      }
+
+      function initBuilderContent() {
+        const mockCardTitle = document.getElementById("mockCardTitle");
+        const mockCardPrice = document.getElementById("mockCardPrice");
+        const mockCardSteps = document.getElementById("mockCardSteps");
+        const mockCardNote = document.getElementById("mockCardNote");
+        const mockTopHint = document.getElementById("mockTopHint");
+        const leftBuilderTitle = document.getElementById("leftBuilderTitle");
+
+        if (mockCardTitle) mockCardTitle.textContent = "Website Builder";
+        if (mockCardPrice) mockCardPrice.textContent = "Abonament 9$ / lună";
+        if (mockTopHint) mockTopHint.textContent = "Gata în ~5 minute";
+        if (leftBuilderTitle) leftBuilderTitle.textContent = "TIME2DINE – WEBSITE BUILDER FOR RESTAURANTS";
+
+        if (mockCardSteps) {
+          mockCardSteps.innerHTML = `
+            <li><strong>Alegi un design</strong> (2–3 theme-uri moderne disponibile)</li>
+            <li><strong>Adaugi meniul</strong> (categorii, produse, prețuri, alergeni)</li>
+            <li><strong>Publici</strong> și primești link-ul tău – gata de folosit!</li>
+          `;
+        }
+
+        if (mockCardNote) {
+          mockCardNote.innerHTML = `
+            ✨ Integrat cu Ecosistemul <strong>"Time 2 Dine Ordering & Reservation WIDGET"</strong>
+          `;
+        }
+      }
+
+      let idx = 0;
+
+      function render() {
+        const s = steps[idx];
+        const isWidget = s.mock === "widget";
+        const isBuilder = s.mock === "builder";
+        const isPromoStandard = s.mock === "promo-standard";
+        const isPromoAdvanced = s.mock === "promo-advanced";
+        const hasSpecialMock = isWidget || isBuilder || isPromoStandard || isPromoAdvanced;
+
+        leftDefault.style.display = hasSpecialMock ? "none" : "block";
+        leftBuilder.style.display = hasSpecialMock ? "block" : "none";
+
+        if (!hasSpecialMock) {
+          stepTitle.textContent = s.title;
+          stepTag.textContent = s.tag;
+          stepSubtitle.textContent = s.subtitle;
+          setList(forCustomer, s.forCustomer);
+          setList(forBusiness, s.forBusiness);
+          setList(examples, s.examples);
+          setList(mvp, s.mvp);
+          setChips(kpis, s.kpis);
+        }
+
+        // Special UI mock for the Dashboard step (Google-like admin look)
+        const showAdmin = hasSpecialMock;
+        rightDefault.style.display = showAdmin ? "none" : "block";
+        rightAdminMock.style.display = showAdmin ? "block" : "none";
+        stepCard.classList.toggle("dashboard-layout", showAdmin);
+
+        if (isWidget) {
+          initWidgetDemo();
+        }
+        if (isBuilder) {
+          initBuilderContent();
+          initBuilderDemo();
+        }
+        if (isPromoStandard) {
+          initPromoStandardDemo();
+        }
+        if (isPromoAdvanced) {
+          initPromoAdvancedDemo();
+        }
+
+        const total = steps.length;
+        stepMeta.textContent = `Pas ${idx + 1} / ${total}`;
+        barFill.style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+
+        backBtn.disabled = idx === 0;
+        nextBtn.textContent = idx === total - 1 ? "Gata" : "Next";
+
+        const url = new URL(location.href);
+        url.searchParams.set("step", String(idx + 1));
+        history.replaceState({}, "", url);
+      }
+
+      function go(delta) {
+        const next = idx + delta;
+        if (next < 0) return;
+        if (next >= steps.length) {
+          showToast("Prezentare completă.");
+          return;
+        }
+        idx = next;
+        render();
+      }
+
+      backBtn.addEventListener("click", () => go(-1));
+      nextBtn.addEventListener("click", () => go(+1));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === "ArrowLeft" || e.key === "Backspace") {
+          e.preventDefault();
+          go(-1);
+        }
+        if (e.key === "ArrowRight" || e.key === "Enter") {
+          e.preventDefault();
+          go(+1);
+        }
+      });
+
+      // init
+      const q = parseQuery();
+      sourcePill.textContent = `Sursă: ${q.src}`;
+      if (Number.isFinite(q.startStep) && q.startStep) {
+        const zero = q.startStep - 1;
+        if (zero >= 0 && zero < steps.length) idx = zero;
+      }
+      render();
+      
+      // Menu Popup Functions
+      function openMenuPopup() {
+        document.getElementById('menuPopupOverlay').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+      
+      function closeMenuPopup() {
+        document.getElementById('menuPopupOverlay').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    </script>
+    
+    <!-- Menu Popup -->
+    <div class="menu-popup-overlay" id="menuPopupOverlay" onclick="if(event.target === this) closeMenuPopup()">
+      <div class="menu-popup">
+        <div class="menu-hero" style="background-image: url('image.png')">
+          <button class="menu-close" onclick="closeMenuPopup()">×</button>
+        </div>
+        <div class="menu-content">
+          <h2 class="menu-title">Meniu Restaurant Demo</h2>
+          <p class="menu-subtitle">Alege produsele tale favorite și comandă rapid</p>
+          
+          <div class="menu-categories">
+            <button class="menu-category active">Pizza</button>
+            <button class="menu-category">Paste</button>
+            <button class="menu-category">Salate</button>
+            <button class="menu-category">Desert</button>
+            <button class="menu-category">Băuturi</button>
+          </div>
+          
+          <div class="menu-items">
+            <div class="menu-item">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%23f8f9fa' width='100' height='100'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' fill='%23999'%3E🍕%3C/text%3E%3C/svg%3E" alt="Pizza" class="menu-item-img">
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">Pizza Margherita</h3>
+                <p class="menu-item-desc">Sos de roșii, mozzarella, busuioc proaspăt</p>
+                <div class="menu-item-price">35 lei</div>
+              </div>
+            </div>
+            
+            <div class="menu-item">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%23f8f9fa' width='100' height='100'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' fill='%23999'%3E🍕%3C/text%3E%3C/svg%3E" alt="Pizza" class="menu-item-img">
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">Pizza Quattro Stagioni</h3>
+                <p class="menu-item-desc">Ciuperci, șuncă, măsline, anghinare</p>
+                <div class="menu-item-price">42 lei</div>
+              </div>
+            </div>
+            
+            <div class="menu-item">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%23f8f9fa' width='100' height='100'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' fill='%23999'%3E🍕%3C/text%3E%3C/svg%3E" alt="Pizza" class="menu-item-img">
+              <div class="menu-item-info">
+                <h3 class="menu-item-name">Pizza Diavola</h3>
+                <p class="menu-item-desc">Salam picant, mozzarella, ardei iute</p>
+                <div class="menu-item-price">38 lei</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+

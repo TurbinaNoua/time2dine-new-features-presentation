@@ -1,0 +1,6 @@
+# Fișiere de idei/documentație internă
+idei*.md
+
+# Python scripts temporare
+*.py
+*.ps1

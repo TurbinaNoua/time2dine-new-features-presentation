@@ -2547,6 +2547,27 @@
           examples: ["Concerte", "Food Festivals", "Sport Events", "Comedy Shows"],
           mvp: ["Listă evenimente", "Filtrare", "Cumpărare bilete", "QR code acces"],
         },
+        {
+          tag: "Ghost Kitchens",
+          mock: "ghost-kitchens",
+          title: "Multiple Ghost Kitchens - Delivery Only Brands",
+          subtitle:
+            "Operează multiple branduri virtuale din aceeași bucătărie fizică. Optimizare pentru delivery și management centralizat.",
+          forCustomer: [
+            "Diversitate de branduri și bucătării",
+            "Livrare rapidă din aceeași locație",
+            "Meniuri specialized per brand",
+          ],
+          forBusiness: [
+            "Operează 3-5 branduri din aceeași bucătărie",
+            "Maximizează utilizarea spațiului și echipamentului",
+            "Testează rapid concepte noi fără investiții mari",
+            "Management centralizat pentru toate brandurile",
+          ],
+          kpis: ["Eficiență operațională", "Venituri multiple", "Costuri optimizate"],
+          examples: ["Pizza Brand + Burger Brand + Asian Brand", "Specialized concepts", "Market testing"],
+          mvp: ["Management multiple branduri", "Meniuri separate", "Comenzi unificate", "Rapoarte per brand"],
+        },
       ];
 
       const el = (id) => document.getElementById(id);
@@ -3846,6 +3867,268 @@
         }
       }
 
+      function initGhostKitchensDemo() {
+        // Cleanup Step 5 specific elements if they exist
+        const rightAdminMock = document.getElementById("rightAdminMock");
+        if (rightAdminMock) {
+          const existingStockOverlay = rightAdminMock.querySelector("#stockOverlay");
+          const existingOrderDetails = rightAdminMock.querySelector("#orderDetailsPanel");
+          if (existingStockOverlay) existingStockOverlay.remove();
+          if (existingOrderDetails) existingOrderDetails.remove();
+        }
+
+        const mockCardSupertitle = document.getElementById("mockCardSupertitle");
+        const mockCardTitle = document.getElementById("mockCardTitle");
+        const mockCardPrice = document.getElementById("mockCardPrice");
+        const mockCardSteps = document.getElementById("mockCardSteps");
+        const mockCardNote = document.getElementById("mockCardNote");
+        const mockTopHint = document.getElementById("mockTopHint");
+        const leftBuilderTitle = document.getElementById("leftBuilderTitle");
+
+        if (mockCardSupertitle) {
+          mockCardSupertitle.textContent = "SISTEM ALL IN ONE HORECA";
+          mockCardSupertitle.classList.add("visible");
+        }
+        if (mockCardTitle) mockCardTitle.textContent = "Multiple Ghost Kitchens";
+        if (mockCardPrice) mockCardPrice.textContent = "Inclus în abonament";
+        if (mockTopHint) mockTopHint.textContent = "Operează multiple branduri virtuale din aceeași bucătărie";
+        if (leftBuilderTitle) leftBuilderTitle.textContent = "TIME2DINE - GHOST KITCHENS MANAGEMENT";
+
+        if (mockCardSteps) {
+          mockCardSteps.innerHTML = `
+            <div style="background: #fff; padding: 0; margin-bottom: 16px;">
+              <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 12px;">🍳 Multiple Ghost Kitchens - Delivery Only</div>
+              <div style="font-size: 15px; color: #5f6368; line-height: 1.8; margin-bottom: 16px;">
+                Operează <strong>3-5 branduri virtuale</strong> din aceeași bucătărie fizică. Clienții văd branduri diferite în app, dar comenzile sunt pregătite în același loc. <strong>Maximizează eficiența și veniturile</strong>.
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Multiple branduri din aceeași bucătărie</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Operează <strong>Pizza Brand, Burger Brand, Asian Kitchen</strong> din aceeași locație fizică. Fiecare brand apare separat în app cu propriul meniu și identitate. Clienții nu știu că vin din același loc.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Meniuri separate și specialized</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Fiecare brand are <strong>propriul meniu, prețuri și identitate vizuală</strong>. Pizza brand are doar pizza, burger brand doar burgeri. Targetare diferite audiențe cu produse specializate.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Management centralizat - O singură bucătărie</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  <strong>Toate comenzile</strong> ajung în același sistem de management. Un staff pregătește pentru toate brandurile. <strong>Optimizezi costuri</strong>: o chirie, un echipament, un staff.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Testează concepte noi fără risc mare</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Lansează <strong>brand nou virtual în 24h</strong> fără investiții în locație fizică. Testează cererea pieței. Dacă funcționează, scalezi. Dacă nu, îl închizi fără pierderi mari.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 0;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Rapoarte și analytics per brand</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Vezi <strong>performanța fiecărui brand separat</strong>: vânzări, produse populare, profit. Identifică care brand performează cel mai bine și investești în el.
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (mockCardNote) {
+          mockCardNote.innerHTML = `
+            <div style="background: #fff3e0; padding: 12px; border-radius: 8px; border-left: 4px solid #fd5c02; margin-bottom: 12px;">
+              <div style="font-size: 14px; font-weight: 700; color: #202124; margin-bottom: 8px;">🍳 Mockup Ghost Kitchens Management</div>
+              <div style="font-size: 13px; color: #5f6368; line-height: 1.6;">
+                Vezi cum funcționează managementul pentru multiple branduri virtuale în mockup-ul din dreapta.
+              </div>
+            </div>
+            ✨ Maximizează veniturile din aceeași bucătărie fizică!
+          `;
+        }
+
+        // Create ghost kitchens mockup
+        if (rightAdminMock) {
+          rightAdminMock.innerHTML = `
+            <div class="gapp" style="padding: 24px; max-height: 80vh; overflow: auto;">
+              <div class="b-wrap" style="max-width: 100%;">
+                <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                  
+                  <!-- Header -->
+                  <div style="padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700;">🍳 Ghost Kitchen Management</h3>
+                    <p style="margin: 0; font-size: 14px; opacity: 0.95;">Centralized dashboard for all virtual brands</p>
+                  </div>
+                  
+                  <!-- Kitchen Info -->
+                  <div style="padding: 20px; background: #f8f9fa; border-bottom: 2px solid #e0e0e0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                      <div>
+                        <div style="font-size: 12px; color: #5f6368; margin-bottom: 4px;">PHYSICAL LOCATION</div>
+                        <div style="font-size: 18px; font-weight: 700; color: #202124;">Central Kitchen Hub - London</div>
+                        <div style="font-size: 13px; color: #5f6368;">125 Commercial Road, E1 2DA</div>
+                      </div>
+                      <div style="text-align: right;">
+                        <div style="font-size: 12px; color: #5f6368; margin-bottom: 4px;">TOTAL ORDERS TODAY</div>
+                        <div style="font-size: 28px; font-weight: 700; color: #22c55e;">147</div>
+                      </div>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                      <div style="flex: 1; padding: 12px; background: white; border-radius: 8px; border-left: 4px solid #22c55e;">
+                        <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">ACTIVE BRANDS</div>
+                        <div style="font-size: 20px; font-weight: 700; color: #202124;">4</div>
+                      </div>
+                      <div style="flex: 1; padding: 12px; background: white; border-radius: 8px; border-left: 4px solid #fd5c02;">
+                        <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">PENDING ORDERS</div>
+                        <div style="font-size: 20px; font-weight: 700; color: #202124;">12</div>
+                      </div>
+                      <div style="flex: 1; padding: 12px; background: white; border-radius: 8px; border-left: 4px solid #667eea;">
+                        <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">AVG PREP TIME</div>
+                        <div style="font-size: 20px; font-weight: 700; color: #202124;">18min</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Virtual Brands Grid -->
+                  <div style="padding: 24px;">
+                    <h4 style="margin: 0 0 20px; font-size: 17px; font-weight: 700; color: #202124;">Virtual Brands Operating from This Kitchen</h4>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                      
+                      <!-- Brand 1 - Pizza Express Virtual -->
+                      <div style="background: white; border: 2px solid #e0e0e0; border-radius: 12px; padding: 20px; transition: all 0.2s;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                          <div style="width: 60px; height: 60px; border-radius: 12px; background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); display: flex; align-items: center; justify-content: center; font-size: 28px;">🍕</div>
+                          <div style="flex: 1;">
+                            <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 4px;">Pizza Express Virtual</div>
+                            <div style="font-size: 12px; color: #5f6368;">Italian • Pizza</div>
+                          </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px;">
+                          <div style="text-align: center;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">TODAY</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #22c55e;">45</div>
+                          </div>
+                          <div style="text-align: center;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">PENDING</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #ff9800;">4</div>
+                          </div>
+                          <div style="text-align: center;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">RATING</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #202124;">4.7⭐</div>
+                          </div>
+                        </div>
+                        
+                        <button style="width: 100%; padding: 10px; background: #fd5c02; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;">View Orders</button>
+                      </div>
+                      
+                      <!-- Brand 2 - Burger Station -->
+                      <div style="background: white; border: 2px solid #e0e0e0; border-radius: 12px; padding: 20px; transition: all 0.2s;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                          <div style="width: 60px; height: 60px; border-radius: 12px; background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); display: flex; align-items: center; justify-content: center; font-size: 28px;">🍔</div>
+                          <div style="flex: 1;">
+                            <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 4px;">Burger Station</div>
+                            <div style="font-size: 12px; color: #5f6368;">American • Burgers</div>
+                          </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px;">
+                          <div style="text-align: center;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">TODAY</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #22c55e;">38</div>
+                          </div>
+                          <div style="text-align: center;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">PENDING</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #ff9800;">3</div>
+                          </div>
+                          <div style="text-align: center;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">RATING</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #202124;">4.5⭐</div>
+                          </div>
+                        </div>
+                        
+                        <button style="width: 100%; padding: 10px; background: #fd5c02; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;">View Orders</button>
+                      </div>
+                      
+                      <!-- Brand 3 - Asian Fusion Kitchen -->
+                      <div style="background: white; border: 2px solid #e0e0e0; border-radius: 12px; padding: 20px; transition: all 0.2s;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                          <div style="width: 60px; height: 60px; border-radius: 12px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); display: flex; align-items: center; justify-content: center; font-size: 28px;">🍜</div>
+                          <div style="flex: 1;">
+                            <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 4px;">Asian Fusion Kitchen</div>
+                            <div style="font-size: 12px; color: #5f6368;">Asian • Noodles • Sushi</div>
+                          </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px;">
+                          <div style="text-align: center;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">TODAY</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #22c55e;">52</div>
+                          </div>
+                          <div style="text-align: center;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">PENDING</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #ff9800;">5</div>
+                          </div>
+                          <div style="text-align: center;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">RATING</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #202124;">4.8⭐</div>
+                          </div>
+                        </div>
+                        
+                        <button style="width: 100%; padding: 10px; background: #fd5c02; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;">View Orders</button>
+                      </div>
+                      
+                      <!-- Brand 4 - Healthy Bowls Co -->
+                      <div style="background: white; border: 2px solid #e0e0e0; border-radius: 12px; padding: 20px; transition: all 0.2s;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                          <div style="width: 60px; height: 60px; border-radius: 12px; background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); display: flex; align-items: center; justify-content: center; font-size: 28px;">🥗</div>
+                          <div style="flex: 1;">
+                            <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 4px;">Healthy Bowls Co</div>
+                            <div style="font-size: 12px; color: #5f6368;">Healthy • Vegan • Bowls</div>
+                          </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px;">
+                          <div style="text-align: center;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">TODAY</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #22c55e;">12</div>
+                          </div>
+                          <div style="text-align: center;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">PENDING</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #22c55e;">0</div>
+                          </div>
+                          <div style="text-align: center;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">RATING</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #202124;">4.9⭐</div>
+                          </div>
+                        </div>
+                        
+                        <button style="width: 100%; padding: 10px; background: #fd5c02; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;">View Orders</button>
+                      </div>
+                      
+                    </div>
+                    
+                    <!-- Add New Brand Button -->
+                    <div style="margin-top: 20px; padding: 24px; border: 2px dashed #22c55e; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.2s;">
+                      <div style="font-size: 32px; margin-bottom: 8px; color: #22c55e;">➕</div>
+                      <div style="font-size: 15px; font-weight: 700; color: #22c55e; margin-bottom: 4px;">Add New Virtual Brand</div>
+                      <div style="font-size: 12px; color: #5f6368;">Launch a new concept in 24 hours</div>
+                    </div>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
       function initMultiLocationDemo() {
         const mockCardSupertitle = document.getElementById("mockCardSupertitle");
         const mockCardTitle = document.getElementById("mockCardTitle");
@@ -4281,8 +4564,9 @@
         const isReceiptConfig = s.mock === "receipt-config";
         const isAutoLocation = s.mock === "auto-location";
         const isEvents = s.mock === "events";
-        const hasSpecialMock = isWidget || isBuilder || isPromoStandard || isPromoAdvanced || isOrderManagement || isDeliveryZones || isMultiLocation || isReceiptConfig || isAutoLocation || isEvents;
-        console.log('Mock types:', {isWidget, isBuilder, isPromoStandard, isPromoAdvanced, isOrderManagement, isDeliveryZones, isMultiLocation, isReceiptConfig, isAutoLocation, isEvents});
+        const isGhostKitchens = s.mock === "ghost-kitchens";
+        const hasSpecialMock = isWidget || isBuilder || isPromoStandard || isPromoAdvanced || isOrderManagement || isDeliveryZones || isMultiLocation || isReceiptConfig || isAutoLocation || isEvents || isGhostKitchens;
+        console.log('Mock types:', {isWidget, isBuilder, isPromoStandard, isPromoAdvanced, isOrderManagement, isDeliveryZones, isMultiLocation, isReceiptConfig, isAutoLocation, isEvents, isGhostKitchens});
 
         leftDefault.style.display = hasSpecialMock ? "none" : "block";
         leftBuilder.style.display = hasSpecialMock ? "block" : "none";
@@ -4364,6 +4648,10 @@
         if (isEvents) {
           console.log('Initializing Events Demo');
           initEventsDemo();
+        }
+        if (isGhostKitchens) {
+          console.log('Initializing Ghost Kitchens Demo');
+          initGhostKitchensDemo();
         }
 
         const total = steps.length;

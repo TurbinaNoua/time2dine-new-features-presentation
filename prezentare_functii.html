@@ -349,6 +349,22 @@
         transform: none !important;
       }
 
+      .nav {
+        position: relative;
+        z-index: 999999 !important;
+      }
+      
+      .btns {
+        position: relative;
+        z-index: 999999 !important;
+      }
+      
+      #backBtn, #nextBtn {
+        position: relative;
+        z-index: 999999 !important;
+        pointer-events: auto !important;
+      }
+      
       .hint {
         font-size: 12px;
         color: var(--muted2);
@@ -941,9 +957,11 @@
         align-items: center;
         justify-content: center;
         backdrop-filter: blur(4px);
+        pointer-events: none;
       }
       .menu-popup-overlay.active {
         display: flex;
+        pointer-events: auto;
       }
       .menu-popup {
         background: white;
@@ -1292,9 +1310,11 @@
         animation: popIn 0.3s ease;
         max-height: 85vh;
         overflow-y: auto;
+        pointer-events: none;
       }
       .upsell-modal.active {
         display: block;
+        pointer-events: auto;
       }
       .upsell-modal.active::before {
         content: '';
@@ -1517,9 +1537,12 @@
       }
       .payment-method.special {
         background: linear-gradient(135deg, #fff3e0 0%, #ffffff 100%);
-        border-color: #fd5c02;
+        border-color: #e0e0e0;
         position: relative;
         overflow: hidden;
+      }
+      .payment-method.special.selected {
+        border-color: #fd5c02;
       }
       .payment-method.special::before {
         content: '';
@@ -2148,7 +2171,6 @@
             <div>
               <div class="system-tag">Sistem ALL IN ONE HoReCa</div>
               <h1>Time2Dine – Prezentare funcții</h1>
-              <p>Explicăm pe rând ce face fiecare modul, pe înțelesul tuturor.</p>
             </div>
           </div>
           <div class="top-actions">
@@ -2391,71 +2413,39 @@
           ],
         },
         {
-          tag: "Widget & Link",
-          title: "Buton integrabil peste tot (Ordering / Reservation)",
+          tag: "Order Taking & Management",
+          mock: "order-management",
+          title: "Modul Order Taking & Management",
           subtitle:
-            "Oriunde vede clientul restaurantul, să poată comanda sau rezerva imediat, dintr-un singur click.",
+            "Aplicație pentru gestionarea comenzilor și rezervărilor în timp real. Vezi toate comenzile, gestionează stocul și controlează operațiunile din locație.",
           forCustomer: [
-            "Intră direct în meniu/rezervare",
-            "Mai puține ecrane, mai puține bătăi de cap",
-            "Funcționează perfect pe mobil",
+            "Vizualizare comenzi în timp real",
+            "Gestionare rezervări",
+            "Control stoc produse",
           ],
           forBusiness: [
-            "Vânzi direct din Google / Social / Ads",
-            "Poți măsura ce canal aduce comenzi",
-            "Branding unitar (același look & feel)",
+            "Vezi toate comenzile care intră",
+            "Filtrează după status (Pending, Accepted, etc.)",
+            "Gestionează rezervările",
+            "Modifică stoc-ul produselor (disponibil/indisponibil)",
           ],
-          kpis: ["Vinde din Ads", "Tracking pe surse", "Setup rapid"],
+          kpis: ["Gestionare eficientă", "Timp real", "Control complet"],
           examples: [
-            "Google Business Profile → Website",
+            "Vizualizare comenzi pe tabletă",
             "Facebook Page button “Order Now”",
             "Link în bio (Instagram/TikTok)",
             "QR la masă",
           ],
-          mvp: ["Link unic", "Pagină meniu rapidă", "Raport pe surse"],
-        },
-        {
-          tag: "Website",
-          title: "Generator de website (2–3 șabloane)",
-          subtitle:
-            "Pentru locațiile fără site: alegi un șablon, pui logo și textele, iar site-ul e gata de folosit.",
-          forCustomer: [
-            "Informații clare (program, locație, contact)",
-            "Acces rapid la meniu și comandă",
-          ],
-          forBusiness: [
-            "Site modern fără costuri mari",
-            "Actualizezi singur programul/meniul",
-            "Buton mare “Comandă/Rezervă”",
-          ],
-          kpis: ["Site în 10 minute", "Mobile-first", "SEO de bază"],
-          examples: ["Restaurante noi", "Food-trucks", "Cafenele de cartier"],
           mvp: [
-            "Alegi șablonul",
-            "Date de contact + program",
-            "Integrare meniu/CTA",
+            "Listă comenzi în timp real",
+            "Filtrare după status",
+            "Gestionare rezervări",
+            "Control stoc produse",
           ],
-        },
-        {
-          tag: "Print & QR",
-          title: "Generator de pliante / materiale print cu QR",
-          subtitle:
-            "Creezi rapid flyere, stickere sau mini-meniuri care trimit direct la comandă.",
-          forCustomer: [
-            "Scanează și comandă instant",
-            "Ajunge direct la meniul locației",
-          ],
-          forBusiness: [
-            "Promoții offline care aduc comenzi online",
-            "Materiale consistente cu brandul",
-            "Campanii ușor de repetat (aceeași rețetă)",
-          ],
-          kpis: ["Offline → Online", "Recomenzi", "Campanii rapide"],
-          examples: ["Flyer în pungi", "Sticker pe cutii", "QR pe masă"],
-          mvp: ["2–3 template-uri", "QR + ofertă", "Export PDF"],
         },
         {
           tag: "Livrare",
+          mock: "delivery-zones",
           title: "Zone de livrare desenate + taxe per zonă",
           subtitle:
             "Restaurantul își definește zonele și costurile, iar clientul vede imediat dacă se livrează la adresa lui.",
@@ -2464,17 +2454,44 @@
             "Vede taxa și minimul de comandă",
           ],
           forBusiness: [
-            "Controlezi costurile și timpii de livrare",
-            "Eviți comenzi “în afara zonei”",
-            "Poți avea reguli diferite pe cartiere",
+            "Flux mai rapid în bucătărie",
+            "Mai puține erori de pregătire/livrare",
+            "Bonuri consistente cu brandul",
           ],
           kpis: ["Mai puține anulări", "Costuri controlate", "Claritate pentru client"],
           examples: ["Orașe mari", "Zone cu trafic", "Livrare proprie"],
           mvp: ["Zone + taxă", "Minim comandă", "Verificare adresă"],
         },
         {
+          tag: "Multi Location",
+          mock: "multi-location",
+          title: "Modul Multi Location Management",
+          subtitle:
+            "Pentru lanțuri de restaurante sau afaceri cu multiple locații. Gestionează stocuri, meniuri, comenzi și rapoarte pentru toate locațiile dintr-un singur loc.",
+          forCustomer: [
+            "Comandă de la locația preferată",
+            "Meniuri consistente între locații",
+            "Disponibilitate clară per locație",
+          ],
+          forBusiness: [
+            "Control centralizat pentru toate locațiile",
+            "Stock management individual per locație",
+            "Rapoarte comparative între locații",
+            "Meniuri sincronizate sau personalizate",
+          ],
+          kpis: ["Eficiență operațională", "Control centralizat", "Scalabilitate"],
+          examples: ["Lanțuri de restaurante", "Francize", "Multiple food-trucks"],
+          mvp: [
+            "Gestionare stocuri per locație",
+            "Dashboard centralizat",
+            "Rapoarte comparative",
+            "Configurare meniuri per locație",
+          ],
+        },
+          {
           tag: "Bonuri",
-          title: "Bon de comandă personalizat + tipărire 2 exemplare",
+          mock: "receipt-config",
+          title: "Configurare bon de comandă (Receipt) + QR Feedback",
           subtitle:
             "Bonurile arată cum vrei tu: unul pentru bucătărie și unul pentru livrare/client.",
           forCustomer: [
@@ -2491,71 +2508,44 @@
           mvp: ["Model bon", "2 exemplare", "Notițe vizibile"],
         },
         {
-          tag: "Bucătărie",
-          title: "Ecran bucătărie: Nou / În pregătire / Gata",
+          tag: "Auto Location",
+          mock: "auto-location",
+          title: "Auto-Location Detection & Smart Filters",
           subtitle:
-            "Bucătăria are un ecran simplu cu comenzile și starea lor, fără telefoane și hârtii.",
-          forCustomer: ["Primește status corect", "Timp de așteptare mai predictibil"],
-          forBusiness: [
-            "Prioritizezi comenzile ușor",
-            "Coordonare mai bună în orele aglomerate",
-            "Reduci stresul și haosul",
-          ],
-          kpis: ["Ordine", "Viteză", "Mai puțin haos"],
-          examples: ["Tablete în bucătărie", "Ecran la pass", "Linii multiple de preparare"],
-          mvp: ["3 coloane", "Schimbare status", "Evidențiere întârzieri"],
-        },
-        {
-          tag: "Curieri",
-          title: "Interfață delivery: ridicare confirmată + status livrare",
-          subtitle:
-            "Curierii văd comenzile în timp real și confirmă ridicarea, ca să existe trasabilitate.",
-          forCustomer: ["Status livrare clar", "Mai puține întârzieri neanunțate"],
-          forBusiness: [
-            "Știi cine a ridicat comanda și când",
-            "Mai puține dispute și confuzii",
-            "Coordonare mai bună la orele de vârf",
-          ],
-          kpis: ["Trasabilitate", "Responsabilitate", "Livrări mai line"],
-          examples: ["Livrare proprie", "Mai mulți șoferi", "Zone mari"],
-          mvp: ["Listă comenzi", "Confirmare ridicare", "Status în livrare/livrat"],
-        },
-        {
-          tag: "POS",
-          title: "Comenzi + POS: fără reintroducere manuală",
-          subtitle:
-            "Scopul este ca personalul să nu mai copieze comenzile în alte sisteme și să lucreze mai repede.",
+            "Identificare automată a locației curente și filtrare inteligentă a restaurantelor disponibile.",
           forCustomer: [
-            "Comanda ajunge rapid în flux",
-            "Mai puține greșeli de preluare",
+            "Găsește restaurantele cele mai apropiate automat",
+            "Filtrare după distanță, review-uri sau viteză livrare",
+            "Vizualizează pe hartă locațiile disponibile",
           ],
           forBusiness: [
-            "Economisești timp în fiecare zi",
-            "Reduci erorile la produse și totaluri",
-            "Rapoarte mai clare pe vânzări",
+            "Clienții găsesc locația ta automat",
+            "Creștere conversii prin filtrare inteligentă",
+            "Vizibilitate pe hartă în funcție de locație",
           ],
-          kpis: ["Timp salvat", "Mai puține erori", "Flux consistent"],
-          examples: ["Restaurante cu volum mare", "Lanțuri", "Locații cu staff redus"],
-          mvp: ["Trimitere comenzi în fluxul de lucru", "Mapare meniu", "Rapoarte"],
+          kpis: ["Conversii mai mari", "UX îmbunătățit", "Găsire rapidă"],
+          examples: ["Nearest location", "Best reviews", "Fastest delivery"],
+          mvp: ["Google Maps integration", "3 filtre smart", "Auto-detect GPS"],
         },
         {
-          tag: "Hotel",
-          title: "Room service (hotel): comandă simplă, din cameră",
+          tag: "Events",
+          mock: "events",
+          title: "Time2Dine Events - Descoperă evenimente locale",
           subtitle:
-            "O versiune dedicată pentru hoteluri, ca oaspetele să comande rapid din cameră, cu meniu și status.",
+            "Platforma pentru evenimente locale: concerte, food festivals, sport events. Clienții cumpără bilete direct din app.",
           forCustomer: [
-            "Scanează și comandă din cameră",
-            "Alege ora livrării",
-            "Primește statusul comenzii",
+            "Descoperă evenimente în zona ta",
+            "Cumpără bilete rapid și securizat",
+            "Notificări pentru evenimente favorite",
           ],
           forBusiness: [
-            "Meniu room-service separat și ușor de actualizat",
-            "Mai multă vânzare fără apeluri la recepție",
-            "Raportare pe perioade și produse",
+            "Promovează evenimente și vinde bilete",
+            "Targetare locală prin GPS",
+            "Comision per bilet vândut",
           ],
-          kpis: ["Upsell", "Confort", "Mai puține apeluri"],
-          examples: ["QR în cameră", "Link pe Wi‑Fi", "Meniu pe cardul camerei"],
-          mvp: ["Meniu room-service", "Comandă + status", "Raport simplu"],
+          kpis: ["Descoperire evenimente", "Vânzare bilete", "Engagement local"],
+          examples: ["Concerte", "Food Festivals", "Sport Events", "Comedy Shows"],
+          mvp: ["Listă evenimente", "Filtrare", "Cumpărare bilete", "QR code acces"],
         },
       ];
 
@@ -2710,17 +2700,76 @@
 
         if (mockCardSteps) {
           mockCardSteps.innerHTML = `
-            <li><strong>Comandă Online</strong> – Clienții comandă direct din orice canal: Delivery, Pickup sau Dine-in</li>
-            <li><strong>Rezervări</strong> – Sistem de rezervări cu confirmare automată și notificări</li>
-            <li><strong>Multi-canal</strong> – Integrabil peste tot: Google Business, Facebook, Instagram, TikTok, Website, QR</li>
-            <li><strong>Dashboard complet</strong> – Gestionezi toate comenzile și rezervările dintr-un singur loc</li>
-            <li><strong>Zero comisioane</strong> – Fără costuri per comandă, toate veniturile sunt ale tale</li>
+            <div style="background: #fff; padding: 0; margin-bottom: 16px;">
+              <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 12px;">🎯 La ce este bun acest widget?</div>
+              <div style="font-size: 15px; color: #5f6368; line-height: 1.8; margin-bottom: 16px;">
+                Widget-ul <strong>Time2Dine</strong> permite restaurantelor să primească comenzi online (<strong>Delivery, Pickup, Dine-in</strong>) și rezervări. Indiferent de canalul de intrare, <strong>toate comenzile trec prin ecosistemul "Time2Dine Widget Ordering"</strong>. Modificările se fac dintr-un <strong>singur loc</strong> și se aplică automat peste tot unde este implementat widget-ul.
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Implementare pe site-uri existente</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6; margin-bottom: 8px;">
+                  Widget-ul se poate implementa și pe <strong>site-uri deja create</strong> (WordPress, Wix, Squarespace etc.) – doar atașezi codul iframe în pagina site-ului.
+                </div>
+                <div style="background: rgba(255,255,255,0.6); padding: 8px; border-radius: 6px; font-size: 13px; color: #202124; line-height: 1.6;">
+                  <strong style="color: #16a34a;">📊 Piață UK:</strong> ~200.000 restaurante/takeaway • ~140.000 (70%) au site activ • ~80.000 (55%) folosesc WordPress
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Buton "Order" pe platforme sociale</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Widget-ul se poate implementa pe butonul de <strong>"Order"</strong> de pe <strong>Facebook</strong> și <strong>Google My Business</strong> – clienții comandă direct din profilul restaurantului. De asemenea, se poate folosi <strong>shortlink în bio</strong> pe <strong>Instagram</strong> și <strong>TikTok</strong>.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Cod QR pentru hoteluri și Dine-in</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Widget-ul se poate implementa și ca <strong>cod QR</strong> în <strong>hoteluri</strong> sau pentru <strong>Dine-in</strong> – clienții scanează codul și comandă direct de la masă sau din cameră.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Aplicație mobilă rapidă</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Widget-ul poate fi integrat în <strong>aplicația existentă</strong> sau în <strong>aplicația pe care o creăm</strong> – adăugăm doar un background și widget-ul, aplicația este gata.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 0;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Preluare comenzi de către ospătari</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Ospătarii pot folosi <strong>același widget</strong> pe tabletă/telefon pentru a prelua comenzi la masă. Comenzile introduse de ospătari intră <strong>automat în aplicația de management</strong> și/sau în <strong>POS</strong> – zero confuzie, flux complet unificat între comenzi online și la masă.
+                </div>
+              </div>
+            </div>
           `;
         }
 
         if (mockCardNote) {
           mockCardNote.innerHTML = `
-            ✨ Baza platformei <strong>Time 2 Dine</strong> – Toate celelalte module se integrează cu acest widget
+            <div style="background: #f8f9fa; padding: 16px; border-radius: 12px; border-left: 4px solid #fd5c02; margin-bottom: 16px;">
+              <div style="font-size: 15px; font-weight: 700; color: #202124; margin-bottom: 8px;">📋 Implementare tehnică</div>
+              <div style="font-family: monospace; font-size: 14px; background: white; padding: 10px; border-radius: 6px; margin-bottom: 8px; color: #5f6368;">
+                &lt;iframe src="time2dine.uk/ordering/restaurant-id:<span style="background: #fff3e0; padding: 2px 6px; border-radius: 4px; color: #fd5c02;">321312312</span>"&gt;&lt;/iframe&gt;
+              </div>
+              <div style="font-size: 14px; color: #5f6368; line-height: 1.6;">
+                <div style="margin-bottom: 6px;">
+                  → <strong style="color: #fd5c02;">restaurant-id</strong>: unic pentru fiecare restaurant
+                </div>
+                <div>
+                  → <strong style="color: #fd5c02;">ordering</strong>: se poate înlocui cu:
+                  <div style="margin-left: 20px; margin-top: 4px;">
+                    • <code style="background: #f1f3f4; padding: 2px 6px; border-radius: 4px;">dine-in</code> pentru meniu în locație
+                    <br>• <code style="background: #f1f3f4; padding: 2px 6px; border-radius: 4px;">hotel-menu</code> pentru meniu în hotel
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="text-align: center; font-size: 13px; color: #5f6368;">
+              ✨ Baza platformei <strong>Time 2 Dine</strong> – Toate celelalte module se integrează cu acest widget
+            </div>
           `;
         }
       }
@@ -2735,7 +2784,8 @@
         const leftBuilderTitle = document.getElementById("leftBuilderTitle");
 
         if (mockCardSupertitle) {
-          mockCardSupertitle.classList.remove("visible");
+          mockCardSupertitle.textContent = "SISTEM ALL IN ONE HORECA";
+          mockCardSupertitle.classList.add("visible");
         }
         if (mockCardTitle) mockCardTitle.textContent = "Modul de Promoții Standard";
         if (mockCardPrice) mockCardPrice.textContent = "GRATUIT";
@@ -2768,7 +2818,8 @@
         const leftBuilderTitle = document.getElementById("leftBuilderTitle");
 
         if (mockCardSupertitle) {
-          mockCardSupertitle.classList.remove("visible");
+          mockCardSupertitle.textContent = "SISTEM ALL IN ONE HORECA";
+          mockCardSupertitle.classList.add("visible");
         }
         if (mockCardTitle) mockCardTitle.textContent = "Modul de Promoții Avansat";
         if (mockCardPrice) mockCardPrice.textContent = "5$ / lună";
@@ -2777,17 +2828,1387 @@
 
         if (mockCardSteps) {
           mockCardSteps.innerHTML = `
-            <li><strong>Happy Hour programabil</strong> – Configurezi reduceri automate pentru zile și ore specifice (ex: -20% Marți și Joi între 15:00-17:00)</li>
-            <li><strong>Cupoane automate</strong> – Generezi cupoane bazate pe loialitate (ex: client cu >5 comenzi primește automat 5$ reducere) – totul configurabil</li>
-            <li><strong>Produs gratuit</strong> – Desert sau orice produs gratuit peste o sumă minimă (ex: desert gratis peste 20$) – valori ajustabile</li>
-            <li><strong>Upselling & Cross-selling</strong> – Sugestii automate (ex: "Vrei variantă mai mare pentru +2$?" sau "Adaugă sos?") când clientul alege produse</li>
-            <li><strong>Oferte speciale configurabile</strong> – Creezi combinații (ex: 2 ciorbe = băutură gratuită, Buy 2 Get 1 Free) – totul personalizabil</li>
+            <div style="background: #fff; padding: 0; margin-bottom: 16px;">
+              <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 12px;">🎯 Modul de Promoții Avansat</div>
+              <div style="font-size: 15px; color: #5f6368; line-height: 1.8; margin-bottom: 16px;">
+                Clienții noștri creează <strong>promoții automate și inteligente</strong> care se activează singure, crescând vânzările și loialitatea clienților. Totul se aplică automat în widget și este <strong>complet configurabil</strong>.
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Happy Hour programabil</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Configurează reduceri automate pentru zile și ore specifice (ex: -20% Marți și Joi între 15:00-17:00). Promoțiile se activează și se dezactivează automat.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Cupoane automate bazate pe loialitate</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Generează cupoane automat pentru clienți fideli (ex: client cu >5 comenzi primește automat 5$ reducere). Toate valorile sunt configurabile.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Produs gratuit peste sumă minimă</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Oferă produse gratuite (desert, băutură etc.) peste o sumă minimă configurabilă (ex: desert gratis peste 20$). Valoarea minimă este ajustabilă.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Upselling & Cross-selling automat</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Sugestii automate când clientul alege produse (ex: "Vrei variantă mai mare pentru +2$?" sau "Adaugă sos?"). Crește valoarea medie a comenzii.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Oferte speciale configurabile</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Creează combinații personalizate (ex: 2 ciorbe = băutură gratuită, Buy 2 Get 1 Free). Totul este configurabil și se aplică automat în widget.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Re-engage clients</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Campanii automate pentru clienții care nu au comandat mai mult de <strong>>30 zile</strong>. Sistemul trimite oferte personalizate (ex: 10% reducere) pentru a-i aduce înapoi.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Encourage second order</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Campanii pentru clienții care au dat o <strong>primă comandă</strong> dar nu au dat-o și pe a <strong>2-a</strong>. Trimite oferte pentru a încuraja a doua comandă (ex: livrare gratuită la a 2-a comandă).
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Coșuri abandonate (Abandoned Cart)</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Recuperează vânzări pierdute! Sistemul detectează automat clienții care au adăugat produse în coș dar nu au finalizat comanda. Trimite <strong>notificări automate</strong> cu reminder sau oferte speciale (ex: -10% pentru finalizare) după 1h, 24h sau perioade configurabile.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 0;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Business Lunch configurabil</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Configurează meniuri speciale pentru <strong>Business Lunch</strong> active doar în intervalele programate (ex: Luni-Vineri 12:00-15:00). Setează prețuri speciale, produse eligibile și perioade de valabilitate. Meniul Business Lunch apare automat în widget în intervalul configurat.
+                </div>
+              </div>
+            </div>
           `;
         }
 
         if (mockCardNote) {
           mockCardNote.innerHTML = `
             ✨ Se aplică automat în <strong>"Time 2 Dine Ordering & Reservation WIDGET"</strong> – clientul vede promoțiile la comandă
+          `;
+        }
+      }
+
+      function initOrderManagementDemo() {
+        const mockCardSupertitle = document.getElementById("mockCardSupertitle");
+        const mockCardTitle = document.getElementById("mockCardTitle");
+        const mockCardPrice = document.getElementById("mockCardPrice");
+        const mockCardSteps = document.getElementById("mockCardSteps");
+        const mockCardNote = document.getElementById("mockCardNote");
+        const mockTopHint = document.getElementById("mockTopHint");
+        const leftBuilderTitle = document.getElementById("leftBuilderTitle");
+
+        if (mockCardSupertitle) {
+          mockCardSupertitle.textContent = "SISTEM ALL IN ONE HORECA";
+          mockCardSupertitle.classList.add("visible");
+        }
+        if (mockCardTitle) mockCardTitle.textContent = "Order Taking & Management";
+        if (mockCardPrice) mockCardPrice.textContent = "Inclus în abonament";
+        if (mockTopHint) mockTopHint.textContent = "Gestionare comenzi în timp real";
+        if (leftBuilderTitle) leftBuilderTitle.textContent = "TIME2DINE – ORDER TAKING & MANAGEMENT";
+
+        if (mockCardSteps) {
+          mockCardSteps.innerHTML = `
+            <div style="background: #fff; padding: 0; margin-bottom: 16px;">
+              <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 12px;">🎯 Aplicație pentru gestionare comenzi</div>
+              <div style="font-size: 15px; color: #5f6368; line-height: 1.8; margin-bottom: 16px;">
+                Clienții noștri gestionează toate comenzile și rezervările dintr-o <strong>singură aplicație</strong>. Vezi comenzi în timp real, filtrezi după status, gestionezi rezervările și controlezi stoc-ul produselor.
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Vizualizare comenzi în timp real</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Vezi toate comenzile care intră, filtrează după status (<strong>Pending, Accepted, In Progress, Completed</strong>). <strong>Click pe o comandă</strong> pentru a vedea detalii complete și pentru a accepta comanda cu timp estimat. Butonul <strong>⚙️ Stock</strong> din header permite gestionarea rapidă a disponibilității produselor.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Gestionare rezervări</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Vezi toate rezervările, confirmă sau anulează, gestionează disponibilitatea meselor. Rezervările se sincronizează automat cu calendarul restaurantului.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 0;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Control stoc produse</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Click pe butonul <strong>"⚙️ Stock"</strong> din header pentru a deschide overlay-ul de gestionare. Marchează produse ca <strong>indisponibile</strong> când se termină stoc-ul. Produsele marcate indisponibile nu mai apar în meniul clientului.
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (mockCardNote) {
+          mockCardNote.innerHTML = `
+            <div style="background: #fff3e0; padding: 12px; border-radius: 8px; border-left: 4px solid #fd5c02; margin-bottom: 12px;">
+              <div style="font-size: 14px; font-weight: 700; color: #202124; margin-bottom: 8px;">📱 Interfață interactivă – optimizată pentru tabletă landscape</div>
+              <div style="font-size: 13px; color: #5f6368; line-height: 1.6;">
+                <strong>👆 Click pe o comandă</strong> din listă → Apare panoul "Order Details" cu toate informațiile (click pe × pentru a închide).<br>
+                <strong>⚙️ Click pe "Stock"</strong> din header → Se deschide overlay-ul de gestionare stoc peste întreaga interfață.
+              </div>
+            </div>
+            ✨ Interfață clară și ușor de folosit pentru gestionarea comenzilor în locație.
+          `;
+        }
+
+        // Create tablet landscape mockup
+        const rightAdminMock = document.getElementById("rightAdminMock");
+        if (rightAdminMock) {
+          rightAdminMock.innerHTML = `
+            <div class="gapp" style="padding: 24px; max-height: 80vh; overflow: auto;">
+              <div class="b-wrap" style="max-width: 100%;">
+                <div style="background: #f5f5f5; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                  <!-- Title above tablet -->
+                  <h4 style="margin: 0 0 16px; font-size: 18px; font-weight: 700; color: #202124; text-align: center;">📱 Mockup app pt tabletă</h4>
+                  
+                  <!-- Tablet Frame -->
+                  <div style="background: #1a1a1a; border-radius: 12px; padding: 12px; box-shadow: inset 0 0 20px rgba(0,0,0,0.3);">
+                    <div style="background: white; border-radius: 8px; overflow: hidden; aspect-ratio: 16/10; position: relative;">
+                      
+                      <!-- Stock Management Overlay (shown ONLY when "Setări Stock" button is clicked - HIDDEN by default) -->
+                      <div id="stockOverlay" onclick="if(event.target.id==='stockOverlay')closeStockOverlay()" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: -1; backdrop-filter: blur(3px); border-radius: 8px; pointer-events: none;">
+                        <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); width: 85%; max-height: 85%; overflow-y: auto; position: relative;">
+                          <!-- Close Button -->
+                          <button id="closeStockBtn" onclick="closeStockOverlay()" style="position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: #f1f3f4; border: none; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; color: #5f6368; font-weight: 700;">×</button>
+                          
+                          <h4 style="margin: 0 0 20px; font-size: 20px; font-weight: 700; color: #202124;">⚙️ Stock Management</h4>
+                          
+                          <!-- Product Items -->
+                          <div style="margin-bottom: 12px; padding: 14px; background: #f8f9fa; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                              <div style="font-weight: 700; font-size: 15px; color: #202124; margin-bottom: 4px;">Pizza Margherita</div>
+                              <div style="font-size: 13px; color: #22c55e; font-weight: 600;">✓ Available</div>
+                            </div>
+                            <button style="padding: 8px 16px; background: #ff9800; color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer;">Mark Unavailable</button>
+                          </div>
+                          
+                          <div style="margin-bottom: 12px; padding: 14px; background: #fff3e0; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border: 2px solid #ff9800;">
+                            <div>
+                              <div style="font-weight: 700; font-size: 15px; color: #202124; margin-bottom: 4px;">Pizza Pepperoni</div>
+                              <div style="font-size: 13px; color: #ff9800; font-weight: 700;">⚠ Unavailable</div>
+                            </div>
+                            <button style="padding: 8px 16px; background: #22c55e; color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer;">Mark Available</button>
+                          </div>
+                          
+                          <div style="margin-bottom: 12px; padding: 14px; background: #f8f9fa; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                              <div style="font-weight: 700; font-size: 15px; color: #202124; margin-bottom: 4px;">Cola</div>
+                              <div style="font-size: 13px; color: #22c55e; font-weight: 600;">✓ Available</div>
+                            </div>
+                            <button style="padding: 8px 16px; background: #ff9800; color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer;">Mark Unavailable</button>
+                          </div>
+                          
+                          <div style="margin-bottom: 12px; padding: 14px; background: #f8f9fa; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                              <div style="font-weight: 700; font-size: 15px; color: #202124; margin-bottom: 4px;">Desert Tiramisu</div>
+                              <div style="font-size: 13px; color: #22c55e; font-weight: 600;">✓ Available</div>
+                            </div>
+                            <button style="padding: 8px 16px; background: #ff9800; color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer;">Mark Unavailable</button>
+                          </div>
+                          
+                          <div style="margin-bottom: 0; padding: 14px; background: #f8f9fa; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                              <div style="font-weight: 700; font-size: 15px; color: #202124; margin-bottom: 4px;">Salată Caesar</div>
+                              <div style="font-size: 13px; color: #22c55e; font-weight: 600;">✓ Available</div>
+                            </div>
+                            <button style="padding: 8px 16px; background: #ff9800; color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer;">Mark Unavailable</button>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- Tablet Screen Content -->
+                      <div style="height: 100%; display: flex; background: #f8f9fa;">
+                        <!-- Left Panel - Orders List -->
+                        <div style="width: 45%; display: flex; flex-direction: column; border-right: 1px solid #e0e0e0; background: white;">
+                          <!-- Header -->
+                          <div style="padding: 16px 20px; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #202124;">Orders</h3>
+                            <div style="display: flex; gap: 8px;">
+                              <button style="padding: 8px 16px; background: #fd5c02; color: white; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer;">All</button>
+                              <button style="padding: 8px 16px; background: transparent; color: #5f6368; border: 1px solid #e0e0e0; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer;">In progress</button>
+                              <button style="padding: 8px 12px; background: #22c55e; color: white; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                                <span style="font-size: 16px;">➕</span>
+                                <span>Adaugă comandă manual</span>
+                              </button>
+                              <button id="openStockBtn" onclick="openStockOverlay()" style="padding: 8px 12px; background: #f1f3f4; color: #202124; border: 2px solid #e0e0e0; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                                <span style="font-size: 16px;">⚙️</span>
+                                <span>Stock</span>
+                              </button>
+                            </div>
+                          </div>
+                          
+                          <!-- Orders List -->
+                          <div style="flex: 1; overflow-y: auto; padding: 16px 20px;">
+                            <!-- Order Card 1 - Sara Young -->
+                            <div id="orderCard1" class="order-card" data-order="sara" onclick="selectOrder('sara')" style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; border-left: 4px solid #ff9800; border: 1px solid #e0e0e0; box-shadow: 0 2px 4px rgba(0,0,0,0.05); cursor: pointer; transition: all 0.2s;">
+                              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: #fff3e0; display: flex; align-items: center; justify-content: center; font-size: 20px;">🛵</div>
+                                <div style="flex: 1;">
+                                  <div style="font-weight: 700; font-size: 16px; color: #202124; margin-bottom: 4px;">Sara Young</div>
+                                  <div style="font-size: 13px; color: #5f6368;">King Street No. 3B Ne</div>
+                                </div>
+                                <div style="padding: 6px 12px; background: #fff3e0; border-radius: 6px; color: #ff9800; font-size: 12px; font-weight: 700;">Pending...</div>
+                              </div>
+                            </div>
+                            
+                            <!-- Order Card 2 - John Doe -->
+                            <div id="orderCard2" class="order-card" data-order="john" onclick="selectOrder('john')" style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; border-left: 4px solid #22c55e; border: 1px solid #e0e0e0; box-shadow: 0 2px 4px rgba(0,0,0,0.05); cursor: pointer; transition: all 0.2s;">
+                              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-size: 20px;">🛵</div>
+                                <div style="flex: 1;">
+                                  <div style="font-weight: 700; font-size: 16px; color: #202124; margin-bottom: 4px;">John Doe</div>
+                                  <div style="font-size: 13px; color: #5f6368;">Main Street 45</div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                  <div style="padding: 6px 12px; background: #e8f5e9; border-radius: 6px; color: #16a34a; font-size: 12px; font-weight: 700;">✓ Accepted</div>
+                                  <div style="width: 32px; height: 32px; border-radius: 50%; background: #f1f3f4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5f6368; font-weight: 700;">05:10</div>
+                                </div>
+                              </div>
+                            </div>
+                            
+                            <!-- Order Card 3 - Reservation -->
+                            <div id="orderCard3" class="order-card" data-order="katheleen" onclick="selectOrder('katheleen')" style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; border-left: 4px solid #7c5cff; border: 1px solid #e0e0e0; box-shadow: 0 2px 4px rgba(0,0,0,0.05); cursor: pointer; transition: all 0.2s;">
+                              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: #f3e8ff; display: flex; align-items: center; justify-content: center; font-size: 20px;">🪑</div>
+                                <div style="flex: 1;">
+                                  <div style="font-weight: 700; font-size: 16px; color: #202124; margin-bottom: 4px;">Katheleen Lopes</div>
+                                  <div style="font-size: 13px; color: #5f6368;">Table 5 • 19:30</div>
+                                </div>
+                                <div style="padding: 6px 12px; background: #e8f5e9; border-radius: 6px; color: #16a34a; font-size: 12px; font-weight: 700;">✓ Confirmed</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <!-- Right Panel - Order Details (shown ONLY when order is clicked) -->
+                        <div style="width: 55%; display: flex; flex-direction: column; background: #f8f9fa;">
+                          <!-- Order Details Section (HIDDEN by default, shown when order is clicked) -->
+                          <div id="orderDetailsPanel" style="background: white; margin: 16px; border-radius: 12px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: none;">
+                            <!-- Content will be dynamically loaded when an order is clicked -->
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Real-life tablet image -->
+              <div style="margin-top: 32px; text-align: center;">
+                <h4 style="margin: 0 0 16px; font-size: 16px; font-weight: 700; color: #202124;">📱 App în acțiune - Real tablet usage</h4>
+                <img src="ChatGPT Image Feb 6, 2026, 10_03_44 AM.png" alt="Order Management App on Tablet" style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.15);">
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function initReceiptConfigDemo() {
+        // Cleanup Step 5 specific elements if they exist
+        const rightAdminMock = document.getElementById("rightAdminMock");
+        if (rightAdminMock) {
+          const existingStockOverlay = rightAdminMock.querySelector("#stockOverlay");
+          const existingOrderDetails = rightAdminMock.querySelector("#orderDetailsPanel");
+          if (existingStockOverlay) existingStockOverlay.remove();
+          if (existingOrderDetails) existingOrderDetails.remove();
+        }
+
+        const mockCardSupertitle = document.getElementById("mockCardSupertitle");
+        const mockCardTitle = document.getElementById("mockCardTitle");
+        const mockCardPrice = document.getElementById("mockCardPrice");
+        const mockCardSteps = document.getElementById("mockCardSteps");
+        const mockCardNote = document.getElementById("mockCardNote");
+        const mockTopHint = document.getElementById("mockTopHint");
+        const leftBuilderTitle = document.getElementById("leftBuilderTitle");
+
+        if (mockCardSupertitle) {
+          mockCardSupertitle.textContent = "SISTEM ALL IN ONE HORECA";
+          mockCardSupertitle.classList.add("visible");
+        }
+        if (mockCardTitle) mockCardTitle.textContent = "Receipt Configuration + QR Feedback";
+        if (mockCardPrice) mockCardPrice.textContent = "Inclus în abonament";
+        if (mockTopHint) mockTopHint.textContent = "Personalizare bon de comanda";
+        if (leftBuilderTitle) leftBuilderTitle.textContent = "TIME2DINE - RECEIPT CONFIGURATION";
+
+        if (mockCardSteps) {
+          mockCardSteps.innerHTML = `
+            <div style="background: #fff; padding: 0; margin-bottom: 16px;">
+              <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 12px;">🧾 Configurare bon de comandă personalizat</div>
+              <div style="font-size: 15px; color: #5f6368; line-height: 1.8; margin-bottom: 16px;">
+                Clienții noștri personalizează <strong>bonul de comandă</strong> cu logo, mesaje personalizate și <strong>cod QR pentru feedback</strong>. Bonul se tipărește automat pentru bucătărie și client.
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Logo și branding personalizat</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Adaugă <strong>logo-ul restaurantului</strong> în header-ul bonului. Personalizează culori, footer text și mesaje promotionale (ex: "Come see the game on our big screen TV").
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Cod QR pentru feedback clienți</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Atașează <strong>cod QR pe bon</strong> care duce la formular de feedback (Google Review, formular propriu etc.). Clienții scanează QR-ul și lasă review instant – crește rating-ul și vizibilitatea.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Tipărire 2 exemplare automate</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Bonul se tipărește automat în <strong>2 exemplare</strong>: unul pentru <strong>bucătărie</strong> (cu detalii comenzi și notițe speciale) și unul pentru <strong>client/livrare</strong> (cu total și detalii plată).
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 0;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Mesaje promoționale configurabile</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Adaugă mesaje în footer-ul bonului: promoții (ex: "Half-price ribs during the game!!"), program, evenimente speciale. Mesajele se schimbă dinamic din dashboard.
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (mockCardNote) {
+          mockCardNote.innerHTML = `
+            <div style="background: #fff3e0; padding: 12px; border-radius: 8px; border-left: 4px solid #fd5c02; margin-bottom: 12px;">
+              <div style="font-size: 14px; font-weight: 700; color: #202124; margin-bottom: 8px;">🧾 Preview bon personalizat</div>
+              <div style="font-size: 13px; color: #5f6368; line-height: 1.6;">
+                Vezi cum arată bonul în timp real în mockup-ul din dreapta. Editează logo, text și QR code direct din configurare.
+              </div>
+            </div>
+            ✨ Bonuri profesionale care cresc brand awareness și feedback de la clienți.
+          `;
+        }
+
+        // Create receipt mockup with QR code
+        if (rightAdminMock) {
+          rightAdminMock.innerHTML = `
+            <div class="gapp" style="padding: 24px; max-height: 80vh; overflow: auto;">
+              <div class="b-wrap" style="max-width: 100%; display: flex; justify-content: center; align-items: center;">
+                
+                <!-- Receipt Preview with QR Code - Black & White -->
+                <div style="background: white; width: 380px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.2); overflow: hidden; font-family: monospace;">
+                  <!-- Receipt Content -->
+                  <div style="padding: 32px 24px;">
+                    <!-- Logo/Header -->
+                    <div style="text-align: center; margin-bottom: 20px;">
+                      <div style="font-size: 19px; font-weight: 700; color: #000; margin-bottom: 6px;">Welcome to Pronto Restaurant</div>
+                      <div style="font-size: 13px; color: #333; margin-bottom: 2px;">740 Park Avenue, New York</div>
+                      <div style="font-size: 13px; color: #333;">(023) 456-7890</div>
+                    </div>
+                    
+                    <!-- Order Info -->
+                    <div style="border-top: 2px dashed #000; border-bottom: 2px dashed #000; padding: 14px 0; margin-bottom: 16px;">
+                      <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
+                        <span style="color: #000; font-weight: 600;">CHK 56</span>
+                        <span style="color: #000; font-weight: 600;">Sara Y.</span>
+                      </div>
+                      <div style="font-size: 12px; color: #333;">6/20/2023 10:42 AM</div>
+                    </div>
+                    
+                    <div style="text-align: center; font-size: 18px; font-weight: 700; color: #000; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">Dinner Order</div>
+                    <div style="text-align: center; font-size: 13px; color: #000; margin-bottom: 16px; font-weight: 600;">PAID ONLINE</div>
+                    
+                    <!-- Items -->
+                    <div style="margin-bottom: 16px;">
+                      <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 10px; color: #000; font-weight: 600;">
+                        <span>1x Pizza Margherita</span>
+                        <span>$9.00</span>
+                      </div>
+                      <div style="font-size: 12px; color: #333; margin-left: 20px; margin-bottom: 10px; font-style: italic;">Please do not add basil, I'm allergic.</div>
+                      
+                      <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; color: #000; font-weight: 600;">
+                        <span>1x Coca Cola</span>
+                        <span>$3.00</span>
+                      </div>
+                      
+                      <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; color: #000; font-weight: 600;">
+                        <span>1x Pizza Prosciutto</span>
+                        <span>$10.00</span>
+                      </div>
+                      
+                      <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; color: #000; font-weight: 600;">
+                        <span>1x Sprite</span>
+                        <span>$3.00</span>
+                      </div>
+                    </div>
+                    
+                    <!-- Total -->
+                    <div style="border-top: 2px solid #000; padding-top: 14px; margin-bottom: 16px;">
+                      <div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px; color: #333; font-weight: 600;">
+                        <span>Subtotal</span>
+                        <span>$25.00</span>
+                      </div>
+                      <div style="display: flex; justify-content: space-between; font-size: 22px; font-weight: 700; color: #000;">
+                        <span>Total Due</span>
+                        <span>$25.00</span>
+                      </div>
+                    </div>
+                    
+                    <!-- Check Closed -->
+                    <div style="border-top: 2px dashed #000; padding-top: 14px; margin-bottom: 20px; text-align: center; font-size: 12px; color: #333;">
+                      <strong>Check closed</strong><br>6/20/2023 10:42 AM
+                    </div>
+                    
+                    <!-- Footer Message - Black & White -->
+                    <div style="text-align: center; font-size: 12px; color: #000; line-height: 1.6; margin-bottom: 20px; padding: 14px; border: 2px solid #000; background: #f5f5f5;">
+                      <div style="font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">INVITATION TO EVENT</div>
+                      Come see the game on our big screen TV every Tuesday!<br>
+                      <strong style="font-size: 13px;">Half-price ribs during the game!!</strong>
+                    </div>
+                    
+                    <!-- QR Code for Feedback - Black & White -->
+                    <div style="text-align: center; padding: 20px; border: 3px solid #000; background: #f5f5f5;">
+                      <div style="font-size: 15px; font-weight: 700; color: #000; margin-bottom: 12px;">LEAVE US A REVIEW!</div>
+                      <div style="width: 140px; height: 140px; margin: 0 auto 12px; background: white; border: 3px solid #000; display: flex; align-items: center; justify-content: center;">
+                        <svg width="120" height="120" viewBox="0 0 100 100" style="display: block;">
+                          <rect width="100" height="100" fill="white"/>
+                          <rect x="10" y="10" width="20" height="20" fill="black"/>
+                          <rect x="70" y="10" width="20" height="20" fill="black"/>
+                          <rect x="10" y="70" width="20" height="20" fill="black"/>
+                          <rect x="40" y="40" width="20" height="20" fill="black"/>
+                          <rect x="20" y="30" width="10" height="10" fill="black"/>
+                          <rect x="50" y="20" width="10" height="10" fill="black"/>
+                          <rect x="30" y="60" width="10" height="10" fill="black"/>
+                          <rect x="60" y="50" width="10" height="10" fill="black"/>
+                          <rect x="70" y="70" width="10" height="10" fill="black"/>
+                          <rect x="15" y="50" width="10" height="10" fill="black"/>
+                          <rect x="45" y="15" width="10" height="10" fill="black"/>
+                          <rect x="75" y="45" width="10" height="10" fill="black"/>
+                        </svg>
+                      </div>
+                      <div style="font-size: 12px; color: #000; font-weight: 600;">Scan to leave feedback</div>
+                      <div style="font-size: 11px; color: #333; margin-top: 6px;">* * * * *</div>
+                    </div>
+                    
+                    <div style="text-align: center; font-size: 11px; color: #666; margin-top: 16px; padding-top: 16px; border-top: 1px solid #ccc;">
+                      Thank you for your order!
+                    </div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function initAutoLocationDemo() {
+        // Cleanup Step 5 specific elements if they exist
+        const rightAdminMock = document.getElementById("rightAdminMock");
+        if (rightAdminMock) {
+          const existingStockOverlay = rightAdminMock.querySelector("#stockOverlay");
+          const existingOrderDetails = rightAdminMock.querySelector("#orderDetailsPanel");
+          if (existingStockOverlay) existingStockOverlay.remove();
+          if (existingOrderDetails) existingOrderDetails.remove();
+        }
+
+        const mockCardSupertitle = document.getElementById("mockCardSupertitle");
+        const mockCardTitle = document.getElementById("mockCardTitle");
+        const mockCardPrice = document.getElementById("mockCardPrice");
+        const mockCardSteps = document.getElementById("mockCardSteps");
+        const mockCardNote = document.getElementById("mockCardNote");
+        const mockTopHint = document.getElementById("mockTopHint");
+        const leftBuilderTitle = document.getElementById("leftBuilderTitle");
+
+        if (mockCardSupertitle) {
+          mockCardSupertitle.textContent = "SISTEM ALL IN ONE HORECA";
+          mockCardSupertitle.classList.add("visible");
+        }
+        if (mockCardTitle) mockCardTitle.textContent = "Auto-Location Detection";
+        if (mockCardPrice) mockCardPrice.textContent = "Inclus în abonament";
+        if (mockTopHint) mockTopHint.textContent = "Identificare automata locatie si filtre smart";
+        if (leftBuilderTitle) leftBuilderTitle.textContent = "TIME2DINE - AUTO LOCATION & SMART FILTERS";
+
+        if (mockCardSteps) {
+          mockCardSteps.innerHTML = `
+            <div style="background: #fff; padding: 0; margin-bottom: 16px;">
+              <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 12px;">📍 Identificare automată locație + Filtre inteligente</div>
+              <div style="font-size: 15px; color: #5f6368; line-height: 1.8; margin-bottom: 16px;">
+                Clienții noștri beneficiază de <strong>auto-detectare GPS</strong> pentru a găsi restaurantele cele mai apropiate. Filtrare inteligentă după distanță, review-uri sau viteză livrare.
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Auto-detect GPS location</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Sistemul detectează automat <strong>locația GPS</strong> a clientului și afișează restaurantele disponibile în apropiere pe hartă. Pin-ul pe hartă arată exact unde se află clientul.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Filtru "Nearest" - Cele mai apropiate</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Clienții văd <strong>restaurantele sortate după distanță</strong>. Afișează distanța exactă în km/mile și timpul estimat de livrare. Ideal pentru comenzi rapide.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Filtru "Best Reviews" - Cele mai bune review-uri</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Sortare după <strong>rating și număr de review-uri</strong>. Clienții văd restaurantele cu cele mai bune evaluări din zona lor. Crește încrederea și conversiile.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Filtru "Fastest" - Livrare cea mai rapidă</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Sortare după <strong>timpul estimat de livrare</strong>. Perfect pentru clienții care vor mâncare rapidă. Afișează timpul exact (ex: "15-20 min").
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Filtru "Promotions" - Restaurante cu reduceri active</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Sortare după <strong>promoții și reduceri active</strong>. Clienții văd restaurantele cu oferte speciale (ex: "10% OFF - Expires in 10 min"). Crește conversiile prin urgență.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 0;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Filtru tip serviciu: Delivery / Dine-in / Collection / All</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Clienții filtrează restaurantele după <strong>tipul de serviciu</strong> dorit. Fiecare restaurant afișează badge-uri colorate pentru serviciile disponibile: 🚗 Delivery, 📦 Collection, 🍽️ Dine-in.
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (mockCardNote) {
+          mockCardNote.innerHTML = `
+            <div style="background: #fff3e0; padding: 12px; border-radius: 8px; border-left: 4px solid #fd5c02; margin-bottom: 12px;">
+              <div style="font-size: 14px; font-weight: 700; color: #202124; margin-bottom: 8px;">📍 Mockup cu hartă interactivă</div>
+              <div style="font-size: 13px; color: #5f6368; line-height: 1.6;">
+                Vezi cum funcționează auto-detectarea GPS și filtrele smart în mockup-ul din dreapta. Click pe filtre pentru a schimba sortarea.
+              </div>
+            </div>
+            ✨ Clienții găsesc restaurantul perfect în câteva secunde!
+          `;
+        }
+
+        // Create auto-location mockup with map and filters
+        if (rightAdminMock) {
+          rightAdminMock.innerHTML = `
+            <div class="gapp" style="padding: 24px; max-height: 80vh; overflow: auto;">
+              
+              <!-- Google API Technical Implementation Info -->
+              <div style="background: #fff3e0; padding: 16px 20px; border-radius: 12px; border-left: 4px solid #fd5c02; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                <div style="font-size: 15px; font-weight: 700; color: #b45309; margin-bottom: 10px;">🔧 Implementare tehnică - Google API Services</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.7;">
+                  <div style="margin-bottom: 8px;">
+                    <strong>1. Geocoding API:</strong> Convertește GPS (lat/lng) în adresă completă (stradă, număr, postcode, zonă). Funcționează în orice țară.
+                  </div>
+                  <div style="margin-bottom: 8px;">
+                    <strong>2. Autocomplete API:</strong> Pentru introducerea manuală a adresei. Sugerează adrese în timp real și funcționează ca fallback pentru confirmare.
+                  </div>
+                  <div style="padding: 10px; background: white; border-radius: 6px; font-size: 13px; color: #5f6368;">
+                    💡 <strong>Cele 2 API-uri lucrează împreună</strong> pentru acuratețe maximă: GPS auto-detect + editare / introducere manuală.
+                  </div>
+                </div>
+              </div>
+              
+              <div class="b-wrap" style="max-width: 100%; display: flex; gap: 20px;">
+                
+                <!-- STEP 1: GPS Location Detection -->
+                <div style="flex: 1; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                  <!-- GPS Header -->
+                  <div style="padding: 16px; background: linear-gradient(135deg, #fd5c02 0%, #ff7b3d 100%); color: white; text-align: center;">
+                    <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700;">📍 Detect Your Location</h3>
+                    <p style="margin: 0; font-size: 13px; opacity: 0.95;">Allow location access to find restaurants near you</p>
+                  </div>
+                  
+                  <!-- Map with GPS pin -->
+                  <div style="position: relative; height: 400px; background: url('Screenshot 2026-02-05 115818.png') center/cover; overflow: hidden;">
+                    <!-- Current Location Pin (Central London) -->
+                    <div style="position: absolute; top: 45%; left: 48%; transform: translate(-50%, -100%); z-index: 10;">
+                      <div style="width: 60px; height: 60px; background: #fd5c02; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 4px solid white; box-shadow: 0 4px 16px rgba(253, 92, 2, 0.5); display: flex; align-items: center; justify-content: center; animation: bounce 2s infinite;">
+                        <div style="transform: rotate(45deg); font-size: 24px; color: white; font-weight: 700;">📍</div>
+                      </div>
+                      <div style="position: absolute; top: 65px; left: 50%; transform: translateX(-50%); background: white; padding: 8px 16px; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.2); white-space: nowrap; font-size: 13px; font-weight: 600; color: #202124;">
+                        Your location
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Location Info -->
+                  <div style="padding: 20px; text-align: center; border-top: 2px solid #f1f3f4;">
+                    <div style="background: #f8f9fa; padding: 16px; border-radius: 12px; margin-bottom: 16px;">
+                      <div style="font-size: 13px; color: #5f6368; margin-bottom: 6px;">Detected location:</div>
+                      <div style="font-size: 16px; font-weight: 700; color: #202124;">Central London, UK</div>
+                      <div style="font-size: 12px; color: #5f6368; margin-top: 4px;">Latitude: 51.5074, Longitude: -0.1278</div>
+                    </div>
+                    
+                    <!-- Save location as -->
+                    <div style="margin-bottom: 16px; text-align: left;">
+                      <div style="font-size: 12px; color: #5f6368; margin-bottom: 8px; font-weight: 600;">💾 Save this location as:</div>
+                      <div style="display: flex; gap: 8px;">
+                        <button style="flex: 1; padding: 10px; background: white; color: #202124; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;">
+                          🏠 Home
+                        </button>
+                        <button style="flex: 1; padding: 10px; background: white; color: #202124; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;">
+                          💼 Work
+                        </button>
+                        <button style="flex: 1; padding: 10px; background: white; color: #202124; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;">
+                          ⭐ Custom
+                        </button>
+                      </div>
+                    </div>
+                    
+                    <button style="width: 100%; padding: 14px; background: #fd5c02; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(253, 92, 2, 0.3);">
+                      ✓ Confirm Location & Find Restaurants
+                    </button>
+                    
+                    <button style="width: 100%; padding: 12px; background: white; color: #5f6368; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px;">
+                      📝 Enter Address Manually
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- STEP 2: Restaurant List with Filters -->
+                <div style="flex: 1; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                  <!-- Header with filters -->
+                  <div style="padding: 14px 16px; background: linear-gradient(135deg, #fd5c02 0%, #ff7b3d 100%); color: white;">
+                    <h3 style="margin: 0 0 12px; font-size: 17px; font-weight: 700;">Find Restaurants Near You</h3>
+                    
+                    <!-- Sort by filters -->
+                    <div style="margin-bottom: 10px;">
+                      <div style="font-size: 11px; font-weight: 600; margin-bottom: 6px; opacity: 0.9;">SORT BY:</div>
+                      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button style="padding: 6px 14px; background: white; color: #fd5c02; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+                          📍 Nearest
+                        </button>
+                        <button style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          ⭐ Best Reviews
+                        </button>
+                        <button style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          ⚡ Fastest
+                        </button>
+                        <button style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          🎁 Promotions
+                        </button>
+                      </div>
+                    </div>
+                    
+                    <!-- Service type filters -->
+                    <div>
+                      <div style="font-size: 11px; font-weight: 600; margin-bottom: 6px; opacity: 0.9;">SERVICE TYPE:</div>
+                      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button style="padding: 6px 14px; background: white; color: #fd5c02; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+                          🌐 All
+                        </button>
+                        <button style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          🚗 Delivery
+                        </button>
+                        <button style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          🍽️ Dine-in
+                        </button>
+                        <button style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          📦 Collection
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Restaurant cards list -->
+                  <div style="padding: 20px; background: #f8f9fa;">
+                    <div style="font-size: 14px; font-weight: 700; color: #202124; margin-bottom: 16px;">3 restaurants near you</div>
+                    
+                    <!-- Restaurant 1 -->
+                    <div style="background: white; padding: 16px; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; justify-content: space-between; align-items: center; position: relative; overflow: visible;">
+                      <!-- Promotion Badge -->
+                      <div style="position: absolute; top: -8px; left: -8px; background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4); animation: pulse 2s infinite;">
+                        🎁 10% OFF - Expires in 10 min - Order now!
+                      </div>
+                      <div>
+                        <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 6px; margin-top: 8px;">Pizza Express Central</div>
+                        <div style="font-size: 13px; color: #5f6368; margin-bottom: 8px;">Italian • Pizza • Pasta</div>
+                        <div style="display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap;">
+                          <span style="padding: 4px 10px; background: #dcfce7; color: #16a34a; border-radius: 6px; font-size: 11px; font-weight: 600;">🚗 Delivery</span>
+                          <span style="padding: 4px 10px; background: #dbeafe; color: #1e40af; border-radius: 6px; font-size: 11px; font-weight: 600;">📦 Collection</span>
+                          <span style="padding: 4px 10px; background: #fef3c7; color: #b45309; border-radius: 6px; font-size: 11px; font-weight: 600;">🍽️ Dine-in</span>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                          <span style="font-size: 12px; color: #fd5c02; font-weight: 600;">📍 0.8 km</span>
+                          <span style="font-size: 12px; color: #22c55e; font-weight: 600;">⭐ 4.7 (234)</span>
+                          <span style="font-size: 12px; color: #667eea; font-weight: 600;">⚡ 15-20 min</span>
+                        </div>
+                      </div>
+                      <button style="padding: 8px 16px; background: #fd5c02; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">
+                        See Menu
+                      </button>
+                    </div>
+                    
+                    <!-- Restaurant 2 -->
+                    <div style="background: white; padding: 16px; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; justify-content: space-between; align-items: center;">
+                      <div>
+                        <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 6px;">Burger King Tower Bridge</div>
+                        <div style="font-size: 13px; color: #5f6368; margin-bottom: 8px;">Fast Food • Burgers</div>
+                        <div style="display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap;">
+                          <span style="padding: 4px 10px; background: #dcfce7; color: #16a34a; border-radius: 6px; font-size: 11px; font-weight: 600;">🚗 Delivery</span>
+                          <span style="padding: 4px 10px; background: #dbeafe; color: #1e40af; border-radius: 6px; font-size: 11px; font-weight: 600;">📦 Collection</span>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                          <span style="font-size: 12px; color: #fd5c02; font-weight: 600;">📍 1.2 km</span>
+                          <span style="font-size: 12px; color: #22c55e; font-weight: 600;">⭐ 4.5 (456)</span>
+                          <span style="font-size: 12px; color: #667eea; font-weight: 600;">⚡ 20-25 min</span>
+                        </div>
+                      </div>
+                      <button style="padding: 8px 16px; background: #fd5c02; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">
+                        See Menu
+                      </button>
+                    </div>
+                    
+                    <!-- Restaurant 3 -->
+                    <div style="background: white; padding: 16px; border-radius: 12px; margin-bottom: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; justify-content: space-between; align-items: center;">
+                      <div>
+                        <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 6px;">Sushi Master London</div>
+                        <div style="font-size: 13px; color: #5f6368; margin-bottom: 8px;">Japanese • Sushi • Asian</div>
+                        <div style="display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap;">
+                          <span style="padding: 4px 10px; background: #dcfce7; color: #16a34a; border-radius: 6px; font-size: 11px; font-weight: 600;">🚗 Delivery</span>
+                          <span style="padding: 4px 10px; background: #dbeafe; color: #1e40af; border-radius: 6px; font-size: 11px; font-weight: 600;">📦 Collection</span>
+                          <span style="padding: 4px 10px; background: #fef3c7; color: #b45309; border-radius: 6px; font-size: 11px; font-weight: 600;">🍽️ Dine-in</span>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                          <span style="font-size: 12px; color: #fd5c02; font-weight: 600;">📍 1.5 km</span>
+                          <span style="font-size: 12px; color: #22c55e; font-weight: 600;">⭐ 4.8 (189)</span>
+                          <span style="font-size: 12px; color: #667eea; font-weight: 600;">⚡ 25-30 min</span>
+                        </div>
+                      </div>
+                      <button style="padding: 8px 16px; background: #fd5c02; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">
+                        See Menu
+                      </button>
+                    </div>
+                  </div>
+                  
+                </div>
+                
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function initEventsDemo() {
+        // Cleanup Step 5 specific elements if they exist
+        const rightAdminMock = document.getElementById("rightAdminMock");
+        if (rightAdminMock) {
+          const existingStockOverlay = rightAdminMock.querySelector("#stockOverlay");
+          const existingOrderDetails = rightAdminMock.querySelector("#orderDetailsPanel");
+          if (existingStockOverlay) existingStockOverlay.remove();
+          if (existingOrderDetails) existingOrderDetails.remove();
+        }
+
+        const mockCardSupertitle = document.getElementById("mockCardSupertitle");
+        const mockCardTitle = document.getElementById("mockCardTitle");
+        const mockCardPrice = document.getElementById("mockCardPrice");
+        const mockCardSteps = document.getElementById("mockCardSteps");
+        const mockCardNote = document.getElementById("mockCardNote");
+        const mockTopHint = document.getElementById("mockTopHint");
+        const leftBuilderTitle = document.getElementById("leftBuilderTitle");
+
+        if (mockCardSupertitle) {
+          mockCardSupertitle.textContent = "SISTEM ALL IN ONE HORECA";
+          mockCardSupertitle.classList.add("visible");
+        }
+        if (mockCardTitle) mockCardTitle.textContent = "Time2Dine Events";
+        if (mockCardPrice) mockCardPrice.textContent = "Comision 10% per bilet";
+        if (mockTopHint) mockTopHint.textContent = "Descoperă evenimente locale și cumpără bilete";
+        if (leftBuilderTitle) leftBuilderTitle.textContent = "TIME2DINE - EVENTS UPDATE";
+
+        if (mockCardSteps) {
+          mockCardSteps.innerHTML = `
+            <div style="background: #fff; padding: 0; margin-bottom: 16px;">
+              <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 12px;">🎉 Evenimente locale - UPDATE</div>
+              <div style="font-size: 15px; color: #5f6368; line-height: 1.8; margin-bottom: 16px;">
+                Clienții descoperă <strong>evenimente în zona lor</strong>: concerte, food festivals, sport events, comedy shows. Cumpărare bilete simplă și securizată direct din app.
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Descoperire evenimente locale prin GPS</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Evenimente afișate în funcție de <strong>locația curentă</strong>. Clienții văd ce se întâmplă în zona lor: concerte, festivaluri, evenimente sportive. Targetare precisă prin GPS.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Filtrare smart: Tip, Dată, Preț</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Filtrare după <strong>tip eveniment</strong> (Music, Food, Sports, Comedy), <strong>dată</strong> (Today, This Week, This Month) și <strong>preț bilete</strong>. Găsește exact ce cauți.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Cumpărare bilete rapid & securizat</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Proces simplu de <strong>cumpărare bilete</strong>. Plată securizată (card, Apple Pay, Google Pay). <strong>QR code bilet</strong> trimis instant pe email și în app pentru acces la eveniment.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 0;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Promovare evenimente pentru restaurante</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Restaurantele pot <strong>promova propriile evenimente</strong>: live music nights, wine tasting, chef specials. Vinde bilete și atrage clienți noi. Comision 10% per bilet.
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (mockCardNote) {
+          mockCardNote.innerHTML = `
+            <div style="background: #fff3e0; padding: 12px; border-radius: 8px; border-left: 4px solid #fd5c02; margin-bottom: 12px;">
+              <div style="font-size: 14px; font-weight: 700; color: #202124; margin-bottom: 8px;">🎉 Mockup Evenimente UPDATE</div>
+              <div style="font-size: 13px; color: #5f6368; line-height: 1.6;">
+                Vezi cum funcționează modulul de evenimente în mockup-ul din dreapta. Filtrare, descoperire și cumpărare bilete.
+              </div>
+            </div>
+            ✨ Conectează clienții cu experiențe locale unice!
+          `;
+        }
+
+        // Create events platform mockup
+        if (rightAdminMock) {
+          rightAdminMock.innerHTML = `
+            <div class="gapp" style="padding: 24px; max-height: 80vh; overflow: auto;">
+              <div class="b-wrap" style="max-width: 100%;">
+                <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                  
+                  <!-- Header with filters -->
+                  <div style="padding: 14px 16px; background: linear-gradient(135deg, #fd5c02 0%, #ff7b3d 100%); color: white;">
+                    <h3 style="margin: 0 0 12px; font-size: 17px; font-weight: 700;">🎉 Discover Events Near You</h3>
+                    
+                    <!-- Event Type filters -->
+                    <div style="margin-bottom: 10px;">
+                      <div style="font-size: 11px; font-weight: 600; margin-bottom: 6px; opacity: 0.9;">EVENT TYPE:</div>
+                      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button style="padding: 6px 14px; background: white; color: #fd5c02; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          🎵 Music
+                        </button>
+                        <button style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          🍔 Food
+                        </button>
+                        <button style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          ⚽ Sports
+                        </button>
+                        <button style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          😂 Comedy
+                        </button>
+                        <button style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          🌐 All
+                        </button>
+                      </div>
+                    </div>
+                    
+                    <!-- Date filters -->
+                    <div>
+                      <div style="font-size: 11px; font-weight: 600; margin-bottom: 6px; opacity: 0.9;">DATE:</div>
+                      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button style="padding: 6px 14px; background: white; color: #fd5c02; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          📅 Today
+                        </button>
+                        <button style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          🗓️ This Week
+                        </button>
+                        <button style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          📆 This Month
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Events list -->
+                  <div style="padding: 20px; background: #f8f9fa;">
+                    <div style="font-size: 14px; font-weight: 700; color: #202124; margin-bottom: 16px;">3 events near you</div>
+                    
+                    <!-- Event 1 - Live Jazz Night -->
+                    <div style="background: white; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden;">
+                      <div style="display: flex;">
+                        <!-- Event Image -->
+                        <div style="width: 200px; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 48px; flex-shrink: 0;">
+                          🎵
+                        </div>
+                        <!-- Event Details -->
+                        <div style="flex: 1; padding: 16px; display: flex; flex-direction: column;">
+                          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                            <div>
+                              <div style="font-size: 17px; font-weight: 700; color: #202124; margin-bottom: 6px;">Live Jazz Night at Blue Note</div>
+                              <div style="font-size: 13px; color: #5f6368; margin-bottom: 8px;">🗓️ Friday, Feb 7 • 20:00 - 23:00</div>
+                              <div style="font-size: 13px; color: #5f6368; margin-bottom: 10px;">📍 Blue Note Jazz Club, Central London</div>
+                            </div>
+                            <div style="text-align: right;">
+                              <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">from</div>
+                              <div style="font-size: 22px; font-weight: 700; color: #fd5c02;">£25</div>
+                            </div>
+                          </div>
+                          <div style="display: flex; gap: 6px; margin-bottom: 12px;">
+                            <span style="padding: 4px 10px; background: #e0e7ff; color: #4338ca; border-radius: 6px; font-size: 11px; font-weight: 600;">🎵 Music</span>
+                            <span style="padding: 4px 10px; background: #dcfce7; color: #16a34a; border-radius: 6px; font-size: 11px; font-weight: 600;">120 tickets left</span>
+                          </div>
+                          <div style="margin-top: auto;">
+                            <button style="width: 100%; padding: 10px; background: #fd5c02; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;">
+                              Buy Tickets
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Event 2 - Food Festival -->
+                    <div style="background: white; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden;">
+                      <div style="display: flex;">
+                        <!-- Event Image -->
+                        <div style="width: 200px; height: 150px; background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); display: flex; align-items: center; justify-content: center; font-size: 48px; flex-shrink: 0;">
+                          🍔
+                        </div>
+                        <!-- Event Details -->
+                        <div style="flex: 1; padding: 16px; display: flex; flex-direction: column;">
+                          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                            <div>
+                              <div style="font-size: 17px; font-weight: 700; color: #202124; margin-bottom: 6px;">Street Food Festival 2026</div>
+                              <div style="font-size: 13px; color: #5f6368; margin-bottom: 8px;">🗓️ Saturday, Feb 8 • 12:00 - 22:00</div>
+                              <div style="font-size: 13px; color: #5f6368; margin-bottom: 10px;">📍 Victoria Park, East London</div>
+                            </div>
+                            <div style="text-align: right;">
+                              <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">from</div>
+                              <div style="font-size: 22px; font-weight: 700; color: #fd5c02;">£15</div>
+                            </div>
+                          </div>
+                          <div style="display: flex; gap: 6px; margin-bottom: 12px;">
+                            <span style="padding: 4px 10px; background: #fef3c7; color: #b45309; border-radius: 6px; font-size: 11px; font-weight: 600;">🍔 Food</span>
+                            <span style="padding: 4px 10px; background: #fee2e2; color: #dc2626; border-radius: 6px; font-size: 11px; font-weight: 600;">🔥 Popular</span>
+                          </div>
+                          <div style="margin-top: auto;">
+                            <button style="width: 100%; padding: 10px; background: #fd5c02; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;">
+                              Buy Tickets
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Event 3 - Comedy Show -->
+                    <div style="background: white; border-radius: 12px; margin-bottom: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden;">
+                      <div style="display: flex;">
+                        <!-- Event Image -->
+                        <div style="width: 200px; height: 150px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); display: flex; align-items: center; justify-content: center; font-size: 48px; flex-shrink: 0;">
+                          😂
+                        </div>
+                        <!-- Event Details -->
+                        <div style="flex: 1; padding: 16px; display: flex; flex-direction: column;">
+                          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                            <div>
+                              <div style="font-size: 17px; font-weight: 700; color: #202124; margin-bottom: 6px;">Stand-Up Comedy Night</div>
+                              <div style="font-size: 13px; color: #5f6368; margin-bottom: 8px;">🗓️ Sunday, Feb 9 • 19:00 - 21:30</div>
+                              <div style="font-size: 13px; color: #5f6368; margin-bottom: 10px;">📍 Comedy Store, Leicester Square</div>
+                            </div>
+                            <div style="text-align: right;">
+                              <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">from</div>
+                              <div style="font-size: 22px; font-weight: 700; color: #fd5c02;">£18</div>
+                            </div>
+                          </div>
+                          <div style="display: flex; gap: 6px; margin-bottom: 12px;">
+                            <span style="padding: 4px 10px; background: #d1fae5; color: #065f46; border-radius: 6px; font-size: 11px; font-weight: 600;">😂 Comedy</span>
+                            <span style="padding: 4px 10px; background: #dcfce7; color: #16a34a; border-radius: 6px; font-size: 11px; font-weight: 600;">85 tickets left</span>
+                          </div>
+                          <div style="margin-top: auto;">
+                            <button style="width: 100%; padding: 10px; background: #fd5c02; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;">
+                              Buy Tickets
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function initMultiLocationDemo() {
+        const mockCardSupertitle = document.getElementById("mockCardSupertitle");
+        const mockCardTitle = document.getElementById("mockCardTitle");
+        const mockCardPrice = document.getElementById("mockCardPrice");
+        const mockCardSteps = document.getElementById("mockCardSteps");
+        const mockCardNote = document.getElementById("mockCardNote");
+        const mockTopHint = document.getElementById("mockTopHint");
+        const leftBuilderTitle = document.getElementById("leftBuilderTitle");
+
+        if (mockCardSupertitle) {
+          mockCardSupertitle.textContent = "SISTEM ALL IN ONE HORECA";
+          mockCardSupertitle.classList.add("visible");
+        }
+        if (mockCardTitle) mockCardTitle.textContent = "Multi Location Management";
+        if (mockCardPrice) mockCardPrice.textContent = "20$ / lună";
+        if (mockTopHint) mockTopHint.textContent = "Gestionează toate locațiile dintr-un singur loc";
+        if (leftBuilderTitle) leftBuilderTitle.textContent = "TIME2DINE – MULTI LOCATION MANAGEMENT";
+
+        if (mockCardSteps) {
+          mockCardSteps.innerHTML = `
+            <div style="background: #fff; padding: 0; margin-bottom: 16px;">
+              <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 12px;">🏢 Gestionare centralizată pentru multiple locații</div>
+              <div style="font-size: 15px; color: #5f6368; line-height: 1.8; margin-bottom: 16px;">
+                Clienții noștri cu <strong>multiple locații</strong> (lanțuri, francize) gestionează toate restaurantele dintr-un <strong>dashboard centralizat</strong>. Vizualizează stocuri, comenzi și rapoarte comparative în timp real.
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Stock management per locație</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Vezi și gestionează <strong>stocurile fiecărei locații</strong> separat. Marchează produse indisponibile la o locație fără a afecta celelalte. Dashboard centralizat arată status stocurilor în timp real pentru toate locațiile.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Comenzi unificate din toate locațiile</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Vezi <strong>toate comenzile</strong> din toate locațiile într-un singur dashboard. Filtrează după locație, status, perioadă. Fiecare locație are propriul flux de comenzi, dar managementul este centralizat.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Rapoarte comparative între locații</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Compară <strong>performanța între locații</strong>: vânzări, produse populare, ore de vârf, valoare medie comandă. Identifică rapid care locații performează cel mai bine și de ce.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 0;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Meniuri sincronizate sau personalizate</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Sincronizează <strong>meniul între toate locațiile</strong> sau personalizează meniuri specifice per locație. Modificările globale se aplică automat peste tot, modificările locale afectează doar locația respectivă.
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (mockCardNote) {
+          mockCardNote.innerHTML = `
+            <div style="background: #fff3e0; padding: 12px; border-radius: 8px; border-left: 4px solid #fd5c02; margin-bottom: 12px;">
+              <div style="font-size: 14px; font-weight: 700; color: #202124; margin-bottom: 8px;">🏢 Dashboard centralizat pentru multiple locații</div>
+              <div style="font-size: 13px; color: #5f6368; line-height: 1.6;">
+                Vizualizează <strong>stocuri, comenzi și statistici</strong> pentru toate locațiile. Switch rapid între locații cu un singur click.
+              </div>
+            </div>
+            ✨ Perfect pentru lanțuri de restaurante, francize sau afaceri cu mai multe puncte de lucru.
+          `;
+        }
+
+        // Create multi-location dashboard mockup
+        const rightAdminMock = document.getElementById("rightAdminMock");
+        if (rightAdminMock) {
+          rightAdminMock.innerHTML = `
+            <div class="gapp" style="padding: 24px; max-height: 80vh; overflow: auto;">
+              <div class="b-wrap" style="max-width: 100%;">
+                <div style="background: #f5f5f5; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                  <!-- Multi Location Dashboard -->
+                  <div style="background: white; border-radius: 12px; overflow: hidden; min-height: 600px;">
+                    
+                    <!-- Header -->
+                    <div style="padding: 20px 24px; border-bottom: 2px solid #f1f3f4; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                      <h3 style="margin: 0 0 8px; font-size: 24px; font-weight: 700; color: white;">Multi Location Dashboard</h3>
+                      <p style="margin: 0; font-size: 14px; color: rgba(255,255,255,0.9);">Gestionează toate locațiile dintr-un singur loc</p>
+                    </div>
+                    
+                    <!-- Location Cards Grid -->
+                    <div style="padding: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                      
+                      <!-- Location 1 - Central London -->
+                      <div style="background: white; border: 2px solid #22c55e; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                          <div>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                              <span style="font-size: 20px;">🏪</span>
+                              <h4 style="margin: 0; font-size: 16px; font-weight: 700; color: #202124;">Central London</h4>
+                            </div>
+                            <div style="font-size: 12px; color: #5f6368;">King Street No. 42</div>
+                          </div>
+                          <span style="padding: 4px 10px; background: #22c55e; color: white; border-radius: 6px; font-size: 11px; font-weight: 700;">ACTIVE</span>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px;">
+                          <div style="background: #f8f9fa; padding: 12px; border-radius: 8px;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">Comenzi astăzi</div>
+                            <div style="font-size: 20px; font-weight: 700; color: #22c55e;">47</div>
+                          </div>
+                          <div style="background: #f8f9fa; padding: 12px; border-radius: 8px;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">Produse stoc</div>
+                            <div style="font-size: 20px; font-weight: 700; color: #fd5c02;">23/28</div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- Location 2 - Shoreditch -->
+                      <div style="background: white; border: 2px solid #e0e0e0; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                          <div>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                              <span style="font-size: 20px;">🏪</span>
+                              <h4 style="margin: 0; font-size: 16px; font-weight: 700; color: #202124;">Shoreditch</h4>
+                            </div>
+                            <div style="font-size: 12px; color: #5f6368;">Brick Lane 18</div>
+                          </div>
+                          <span style="padding: 4px 10px; background: #22c55e; color: white; border-radius: 6px; font-size: 11px; font-weight: 700;">ACTIVE</span>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px;">
+                          <div style="background: #f8f9fa; padding: 12px; border-radius: 8px;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">Comenzi astăzi</div>
+                            <div style="font-size: 20px; font-weight: 700; color: #22c55e;">32</div>
+                          </div>
+                          <div style="background: #f8f9fa; padding: 12px; border-radius: 8px;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">Produse stoc</div>
+                            <div style="font-size: 20px; font-weight: 700; color: #22c55e;">28/28</div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- Location 3 - Camden -->
+                      <div style="background: white; border: 2px solid #e0e0e0; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                          <div>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                              <span style="font-size: 20px;">🏪</span>
+                              <h4 style="margin: 0; font-size: 16px; font-weight: 700; color: #202124;">Camden Town</h4>
+                            </div>
+                            <div style="font-size: 12px; color: #5f6368;">Camden High St 105</div>
+                          </div>
+                          <span style="padding: 4px 10px; background: #22c55e; color: white; border-radius: 6px; font-size: 11px; font-weight: 700;">ACTIVE</span>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px;">
+                          <div style="background: #f8f9fa; padding: 12px; border-radius: 8px;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">Comenzi astăzi</div>
+                            <div style="font-size: 20px; font-weight: 700; color: #22c55e;">28</div>
+                          </div>
+                          <div style="background: #f8f9fa; padding: 12px; border-radius: 8px;">
+                            <div style="font-size: 11px; color: #5f6368; margin-bottom: 4px;">Produse stoc</div>
+                            <div style="font-size: 20px; font-weight: 700; color: #ff9800;">18/28</div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- Location 4 - Add New -->
+                      <div style="background: white; border: 2px dashed #22c55e; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center; min-height: 160px; cursor: pointer; transition: all 0.2s;">
+                        <div style="text-align: center;">
+                          <div style="font-size: 32px; margin-bottom: 8px; color: #22c55e;">➕</div>
+                          <div style="font-size: 14px; font-weight: 700; color: #22c55e;">Add new location</div>
+                        </div>
+                      </div>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function initDeliveryZonesDemo() {
+        const mockCardSupertitle = document.getElementById("mockCardSupertitle");
+        const mockCardTitle = document.getElementById("mockCardTitle");
+        const mockCardPrice = document.getElementById("mockCardPrice");
+        const mockCardSteps = document.getElementById("mockCardSteps");
+        const mockCardNote = document.getElementById("mockCardNote");
+        const mockTopHint = document.getElementById("mockTopHint");
+        const leftBuilderTitle = document.getElementById("leftBuilderTitle");
+
+        if (mockCardSupertitle) {
+          mockCardSupertitle.textContent = "SISTEM ALL IN ONE HORECA";
+          mockCardSupertitle.classList.add("visible");
+        }
+        if (mockCardTitle) mockCardTitle.textContent = "Delivery Zones Management";
+        if (mockCardPrice) mockCardPrice.textContent = "Inclus în abonament";
+        if (mockTopHint) mockTopHint.textContent = "Desenează zone de livrare";
+        if (leftBuilderTitle) leftBuilderTitle.textContent = "TIME2DINE – DELIVERY ZONES";
+
+        if (mockCardSteps) {
+          mockCardSteps.innerHTML = `
+            <div style="background: #fff; padding: 0; margin-bottom: 16px;">
+              <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 12px;">📍 Gestionare zone de livrare</div>
+              <div style="font-size: 15px; color: #5f6368; line-height: 1.8; margin-bottom: 16px;">
+                Desenează zonele de livrare pe hartă și configurează <strong>taxe personalizate</strong> și <strong>suma minimă</strong> pentru fiecare zonă. Clienții văd imediat dacă adresa lor este în zona de livrare și cât costă transportul.
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Desenare zone pe hartă</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Click pe hartă pentru a desena <strong>poligoane sau cercuri</strong>. Fiecare zonă poate avea nume personalizat (ex: "Centru", "Zona Nord"). Interfață intuitivă drag-and-drop.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Taxe și sume minime per zonă</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Configurează <strong>taxa de livrare</strong> (ex: 3.00 USD) și <strong>suma minimă de comandă</strong> (ex: 15.00 USD) pentru fiecare zonă. Zonele mai îndepărtate pot avea taxe mai mari.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 0;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Verificare automată adresă client</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Când clientul introduce adresa, sistemul verifică automat dacă este în zonă și afișează taxa și minimul de comandă. <strong>Zero confuzii</strong>, comenzi doar din zone eligibile.
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (mockCardNote) {
+          mockCardNote.innerHTML = `
+            <div style="background: #fff3e0; padding: 12px; border-radius: 8px; border-left: 4px solid #fd5c02; margin-bottom: 12px;">
+              <div style="font-size: 14px; font-weight: 700; color: #202124; margin-bottom: 8px;">🗺️ Interfață interactivă cu hartă</div>
+              <div style="font-size: 13px; color: #5f6368; line-height: 1.6;">
+                <strong>Desenează zone</strong> cu click pe hartă. <strong>Editează</strong> zone existente. <strong>Toggle ON/OFF</strong> pentru a activa/dezactiva zonele fără a le șterge.
+              </div>
+            </div>
+            ✨ Controlează costurile de livrare și evită comenzi din zone neeligibile.
+          `;
+        }
+
+        // Create delivery zones mockup
+        const rightAdminMock = document.getElementById("rightAdminMock");
+        if (rightAdminMock) {
+          rightAdminMock.innerHTML = `
+            <div class="gapp" style="padding: 24px; max-height: 80vh; overflow: auto;">
+              <div class="b-wrap" style="max-width: 100%;">
+                <div style="background: #f5f5f5; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                  <!-- Main Container -->
+                  <div style="background: white; border-radius: 12px; overflow: hidden; min-height: 600px; display: flex; position: relative;">
+                    
+                    <!-- Left Panel - Zones Configuration -->
+                    <div style="width: 350px; padding: 24px; border-right: 1px solid #e0e0e0; overflow-y: auto; background: #fafafa;">
+                      <!-- Header with Toggle -->
+                      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #202124;">Delivery zones</h3>
+                        <label style="position: relative; display: inline-block; width: 48px; height: 26px; cursor: pointer;">
+                          <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                          <span style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #22c55e; border-radius: 34px; transition: 0.3s;"></span>
+                          <span style="position: absolute; content: ''; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: 0.3s; transform: translateX(22px);"></span>
+                        </label>
+                      </div>
+                      
+                      <!-- Zone Card 1 - Orange/Central -->
+                      <div style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 2px solid #fd5c02;">
+                        <!-- Zone Header -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                          <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 12px; height: 12px; background: #fd5c02; border-radius: 50%;"></div>
+                            <span style="font-weight: 700; font-size: 15px; color: #202124;">Zone 1 - Central</span>
+                          </div>
+                          <button style="background: transparent; border: none; color: #5f6368; font-size: 18px; cursor: pointer; padding: 4px;">▼</button>
+                        </div>
+                        
+                        <!-- Zone Settings (Expanded) -->
+                        <div style="margin-top: 16px;">
+                          <!-- Circle/Shape Toggle -->
+                          <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                            <button style="flex: 1; padding: 10px; border: 1px solid #e0e0e0; background: white; border-radius: 8px; font-size: 14px; font-weight: 600; color: #5f6368; cursor: pointer;">Circle</button>
+                            <button style="flex: 1; padding: 10px; border: 2px solid #1a73e8; background: #e8f0fe; border-radius: 8px; font-size: 14px; font-weight: 600; color: #1a73e8; cursor: pointer;">Shape</button>
+                          </div>
+                          
+                          <!-- Name Field -->
+                          <div style="margin-bottom: 16px;">
+                            <label style="display: block; font-size: 12px; font-weight: 600; color: #5f6368; margin-bottom: 6px;">Name</label>
+                            <input type="text" value="Zone 1 - Central" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 14px;">
+                          </div>
+                          
+                          <!-- Minimum Amount Field -->
+                          <div style="margin-bottom: 16px;">
+                            <label style="display: block; font-size: 12px; font-weight: 600; color: #5f6368; margin-bottom: 6px;">Minimum amount</label>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                              <input type="number" value="15.00" style="flex: 1; padding: 10px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 14px;">
+                              <span style="padding: 10px 16px; background: #f1f3f4; border-radius: 8px; font-size: 13px; font-weight: 600; color: #5f6368;">USD</span>
+                            </div>
+                          </div>
+                          
+                          <!-- Delivery Fee Field -->
+                          <div style="margin-bottom: 0;">
+                            <label style="display: block; font-size: 12px; font-weight: 600; color: #5f6368; margin-bottom: 6px;">Delivery fee</label>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                              <input type="number" value="3.00" style="flex: 1; padding: 10px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 14px;">
+                              <span style="padding: 10px 16px; background: #f1f3f4; border-radius: 8px; font-size: 13px; font-weight: 600; color: #5f6368;">USD</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- Zone Card 2 - Green/North -->
+                      <div style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 2px solid #22c55e;">
+                        <!-- Zone Header -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                          <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 12px; height: 12px; background: #22c55e; border-radius: 50%;"></div>
+                            <span style="font-weight: 700; font-size: 15px; color: #202124;">Zone 2 - North</span>
+                          </div>
+                          <button style="background: transparent; border: none; color: #5f6368; font-size: 18px; cursor: pointer; padding: 4px;">▶</button>
+                        </div>
+                        
+                        <!-- Zone Settings (Collapsed) -->
+                        <div style="font-size: 13px; color: #5f6368; margin-top: 8px;">
+                          <div style="margin-bottom: 4px;">💰 Delivery: <strong>$5.00</strong></div>
+                          <div>📦 Minimum: <strong>$25.00</strong></div>
+                        </div>
+                      </div>
+                      
+                      <!-- Add Zone Button -->
+                      <button style="width: 100%; padding: 12px; background: white; border: 2px dashed #22c55e; border-radius: 8px; color: #22c55e; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <span style="font-size: 18px;">+</span>
+                        Add delivery zone
+                      </button>
+                    </div>
+                    
+                    <!-- Right Panel - Map -->
+                    <div style="flex: 1; position: relative; background: #e5e3df;">
+                      <!-- Real Google Maps Background -->
+                      <div style="width: 100%; height: 100%; background: url('Screenshot 2026-02-05 115818.png') center/cover; position: relative;">
+                        
+                        <!-- Drawn Polygon Zones -->
+                        <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+                          <!-- Zone 1 - Orange (Central) -->
+                          <polygon points="300,250 540,270 580,410 500,550 340,530 240,400" fill="rgba(253, 92, 2, 0.25)" stroke="#fd5c02" stroke-width="3"/>
+                          <!-- Zone 2 - Green (North) -->
+                          <polygon points="180,40 400,50 450,160 390,240 220,220 140,120" fill="rgba(34, 197, 94, 0.25)" stroke="#22c55e" stroke-width="3"/>
+                        </svg>
+                        
+                        <!-- Restaurant Marker (Center) -->
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; background: #dc2626; border-radius: 50% 50% 50% 0; transform: translate(-50%, -50%) rotate(-45deg); box-shadow: 0 2px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+                          <div style="transform: rotate(45deg); color: white; font-size: 20px;">🍽️</div>
+                        </div>
+                        
+                        <!-- Map Controls (Zoom) -->
+                        <div style="position: absolute; bottom: 24px; right: 24px; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); overflow: hidden;">
+                          <button style="display: block; width: 40px; height: 40px; border: none; background: white; border-bottom: 1px solid #e0e0e0; cursor: pointer; font-size: 18px; font-weight: 700; color: #5f6368;">+</button>
+                          <button style="display: block; width: 40px; height: 40px; border: none; background: white; cursor: pointer; font-size: 18px; font-weight: 700; color: #5f6368;">−</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           `;
         }
       }
@@ -2802,7 +4223,8 @@
         const leftBuilderTitle = document.getElementById("leftBuilderTitle");
 
         if (mockCardSupertitle) {
-          mockCardSupertitle.classList.remove("visible");
+          mockCardSupertitle.textContent = "SISTEM ALL IN ONE HORECA";
+          mockCardSupertitle.classList.add("visible");
         }
         if (mockCardTitle) mockCardTitle.textContent = "Website Builder";
         if (mockCardPrice) mockCardPrice.textContent = "Abonament 9$ / lună";
@@ -2811,9 +4233,26 @@
 
         if (mockCardSteps) {
           mockCardSteps.innerHTML = `
-            <li><strong>Alegi un design</strong> (2–3 theme-uri moderne disponibile)</li>
-            <li><strong>Adaugi meniul</strong> (categorii, produse, prețuri, alergeni)</li>
-            <li><strong>Publici</strong> și primești link-ul tău – gata de folosit!</li>
+            <div style="background: #fff; padding: 0; margin-bottom: 16px;">
+              <div style="font-size: 16px; font-weight: 700; color: #202124; margin-bottom: 12px;">🎯 Website Builder pentru restaurante</div>
+              <div style="font-size: 15px; color: #5f6368; line-height: 1.8; margin-bottom: 16px;">
+                Noi facem <strong>2-3 theme-uri by default</strong>, clienții aleg ce temă vor, configurează <strong>programul de lucru, adresa, meniul și prețurile</strong> – <strong>site-ul la cheie în doar 15 minute</strong>, gata de lansare. <strong>Nu mai au nevoie de developer</strong> – totul se gestionează singuri.
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Site nou sau vechi</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Dacă <strong>nu au site</strong> sau <strong>site-ul lor este vechi</strong>, ne ocupăm noi – creăm site-ul complet și îl integrăm cu widget-ul Time2Dine.
+                </div>
+              </div>
+              
+              <div style="background: rgba(34, 197, 94, 0.03); padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 0;">
+                <div style="font-size: 15px; font-weight: 700; color: #16a34a; margin-bottom: 6px;">✅ Fără dependență de developer</div>
+                <div style="font-size: 14px; color: #202124; line-height: 1.6;">
+                  Clienții modifică <strong>meniul, prețurile, promoțiile</strong> direct din dashboard – fără să apeleze la cineva pentru actualizări. Site-ul se actualizează automat.
+                </div>
+              </div>
+            </div>
           `;
         }
 
@@ -2825,14 +4264,25 @@
       }
 
       let idx = 0;
+      let isNavigating = false;
 
       function render() {
+        console.log('=== RENDER START ===');
+        console.log('Current idx:', idx);
         const s = steps[idx];
+        console.log('Step title:', s.title);
         const isWidget = s.mock === "widget";
         const isBuilder = s.mock === "builder";
         const isPromoStandard = s.mock === "promo-standard";
         const isPromoAdvanced = s.mock === "promo-advanced";
-        const hasSpecialMock = isWidget || isBuilder || isPromoStandard || isPromoAdvanced;
+        const isOrderManagement = s.mock === "order-management";
+        const isDeliveryZones = s.mock === "delivery-zones";
+        const isMultiLocation = s.mock === "multi-location";
+        const isReceiptConfig = s.mock === "receipt-config";
+        const isAutoLocation = s.mock === "auto-location";
+        const isEvents = s.mock === "events";
+        const hasSpecialMock = isWidget || isBuilder || isPromoStandard || isPromoAdvanced || isOrderManagement || isDeliveryZones || isMultiLocation || isReceiptConfig || isAutoLocation || isEvents;
+        console.log('Mock types:', {isWidget, isBuilder, isPromoStandard, isPromoAdvanced, isOrderManagement, isDeliveryZones, isMultiLocation, isReceiptConfig, isAutoLocation, isEvents});
 
         leftDefault.style.display = hasSpecialMock ? "none" : "block";
         leftBuilder.style.display = hasSpecialMock ? "block" : "none";
@@ -2850,22 +4300,70 @@
 
         // Special UI mock for the Dashboard step (Google-like admin look)
         const showAdmin = hasSpecialMock;
-        rightDefault.style.display = showAdmin ? "none" : "block";
-        rightAdminMock.style.display = showAdmin ? "block" : "none";
+        console.log('showAdmin:', showAdmin, 'hasSpecialMock:', hasSpecialMock);
+        
+        // FORCE COMPLETE HIDING/SHOWING
+        if (showAdmin) {
+          rightDefault.style.display = "none";
+          rightAdminMock.style.display = "block";
+          rightAdminMock.style.visibility = "visible";
+          rightAdminMock.style.opacity = "1";
+          rightAdminMock.style.position = "relative";
+          rightAdminMock.style.zIndex = "1";
+        } else {
+          rightDefault.style.display = "block";
+          rightAdminMock.style.display = "none";
+          rightAdminMock.style.visibility = "hidden";
+          rightAdminMock.style.opacity = "0";
+          rightAdminMock.style.position = "absolute";
+          rightAdminMock.style.zIndex = "-9999";
+          rightAdminMock.style.pointerEvents = "none";
+        }
+        
+        console.log('rightDefault.display:', rightDefault.style.display);
+        console.log('rightAdminMock.display:', rightAdminMock.style.display);
         stepCard.classList.toggle("dashboard-layout", showAdmin);
-
+        
         if (isWidget) {
+          console.log('Initializing Widget Demo');
           initWidgetDemo();
         }
         if (isBuilder) {
+          console.log('Initializing Builder Demo');
           initBuilderContent();
           initBuilderDemo();
         }
         if (isPromoStandard) {
+          console.log('Initializing Promo Standard Demo');
           initPromoStandardDemo();
         }
         if (isPromoAdvanced) {
+          console.log('Initializing Promo Advanced Demo');
           initPromoAdvancedDemo();
+        }
+        if (isOrderManagement) {
+          console.log('Initializing Order Management Demo');
+          initOrderManagementDemo();
+        }
+        if (isDeliveryZones) {
+          console.log('Initializing Delivery Zones Demo');
+          initDeliveryZonesDemo();
+        }
+        if (isMultiLocation) {
+          console.log('Initializing Multi Location Demo');
+          initMultiLocationDemo();
+        }
+        if (isReceiptConfig) {
+          console.log('Initializing Receipt Config Demo');
+          initReceiptConfigDemo();
+        }
+        if (isAutoLocation) {
+          console.log('Initializing Auto Location Demo');
+          initAutoLocationDemo();
+        }
+        if (isEvents) {
+          console.log('Initializing Events Demo');
+          initEventsDemo();
         }
 
         const total = steps.length;
@@ -2878,21 +4376,147 @@
         const url = new URL(location.href);
         url.searchParams.set("step", String(idx + 1));
         history.replaceState({}, "", url);
+        console.log('=== RENDER END ===');
       }
 
       function go(delta) {
-        const next = idx + delta;
-        if (next < 0) return;
-        if (next >= steps.length) {
-          showToast("Prezentare completă.");
+        console.log('go() called with delta:', delta, 'isNavigating:', isNavigating);
+        if (isNavigating) {
+          console.log('Navigation blocked - already navigating');
           return;
         }
+        isNavigating = true;
+        console.log('Navigation lock acquired');
+        const next = idx + delta;
+        console.log('Next step will be:', next);
+        if (next < 0) {
+          console.log('Cannot go back - already at first step');
+          isNavigating = false;
+          return;
+        }
+        if (next >= steps.length) {
+          showToast("Prezentare completă.");
+          isNavigating = false;
+          return;
+        }
+        
+        // CRITICAL CLEANUP: If leaving Step 5, destroy EVERYTHING and force recreate
+        if (idx === 4 && next !== 4) {
+          // We're leaving Step 5 - DELETE the entire tablet mockup
+          const rightAdminMock = document.getElementById('rightAdminMock');
+          const gapp = rightAdminMock ? rightAdminMock.querySelector('.gapp') : null;
+          if (gapp) {
+            // Save the static HTML structure before destroying
+            const originalHTML = gapp.innerHTML;
+            // Clear everything
+            gapp.innerHTML = '';
+            // Restore basic structure (without Step 5 content)
+            gapp.innerHTML = `
+              <div class="g-topbar">
+                <div class="g-brand">
+                  <img class="t2d-logo" src="full-logo.png" alt="time2dine" />
+                </div>
+                <div class="g-crumb" aria-hidden="true" id="mockTopHint">Gata în ~5 minute</div>
+                <div class="g-actions">
+                  <button class="g-btn" id="builderSeeDemoBtn" type="button">Vezi demo</button>
+                  <button class="g-btn primary" type="button">Register</button>
+                </div>
+              </div>
+              <div class="b-wrap">
+                <div class="mini-builder" aria-label="Prezentare ultra-scurtă">
+                  <div class="mini-card">
+                    <div class="supertitle" id="mockCardSupertitle"></div>
+                    <h3 id="mockCardTitle">Website Builder</h3>
+                    <div class="price-tag" id="mockCardPrice">Abonament 9$ / lună</div>
+                    <ol aria-label="pași" id="mockCardSteps">
+                      <li><strong>Alegi un design</strong> (2–3 theme-uri moderne disponibile)</li>
+                      <li><strong>Adaugi meniul</strong> (categorii, produse, prețuri, alergeni)</li>
+                      <li><strong>Publici</strong> și primești link-ul tău – gata de folosit!</li>
+                    </ol>
+                    <div class="integration-note" id="mockCardNote">
+                      ✨ Integrat cu Ecosistemul <strong>"Time 2 Dine Ordering & Reservation WIDGET"</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        } else {
+          // Just hide overlays for other navigations
+          const stockOverlay = document.getElementById('stockOverlay');
+          if (stockOverlay) {
+            stockOverlay.style.display = 'none';
+            stockOverlay.style.pointerEvents = 'none';
+          }
+          
+          const orderDetailsPanel = document.getElementById('orderDetailsPanel');
+          if (orderDetailsPanel) {
+            orderDetailsPanel.style.display = 'none';
+            orderDetailsPanel.style.pointerEvents = 'none';
+          }
+        }
+        
+        // Close all OTHER popups and overlays
+        const menuPopup = document.getElementById('menuPopupOverlay');
+        if (menuPopup) {
+          menuPopup.classList.remove('active');
+          menuPopup.style.display = 'none';
+          menuPopup.style.pointerEvents = 'none';
+          document.body.style.overflow = '';
+        }
+        
+        // Close upsell modal
+        const upsellModal = document.querySelector('.upsell-modal');
+        if (upsellModal) {
+          upsellModal.classList.remove('active');
+          upsellModal.style.display = 'none';
+          upsellModal.style.pointerEvents = 'none';
+        }
+        
+        // Close cart footer
+        const cartFooter = document.querySelector('.popup-cart-footer');
+        if (cartFooter) {
+          cartFooter.classList.remove('active');
+          cartFooter.style.pointerEvents = 'none';
+        }
+        
+        // Reset selected order cards
+        const orderCards = document.querySelectorAll('.order-card');
+        if (orderCards.length > 0) {
+          orderCards.forEach(card => {
+            card.style.border = '1px solid #e0e0e0';
+            card.style.background = 'white';
+            card.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+          });
+        }
+        
         idx = next;
-        render();
+        console.log('Index updated to:', idx);
+        try {
+          console.log('Calling render()...');
+          render();
+          console.log('render() completed');
+        } catch (error) {
+          console.error('Error in render:', error);
+        } finally {
+          // Allow next navigation after a short delay to ensure render is complete
+          setTimeout(() => {
+            isNavigating = false;
+            console.log('Navigation lock released');
+          }, 50);
+        }
       }
 
-      backBtn.addEventListener("click", () => go(-1));
-      nextBtn.addEventListener("click", () => go(+1));
+      backBtn.addEventListener("click", (e) => {
+        console.log('BACK BUTTON CLICKED!', 'Current step:', idx);
+        e.stopPropagation();
+        go(-1);
+      });
+      nextBtn.addEventListener("click", (e) => {
+        console.log('NEXT BUTTON CLICKED!', 'Current step:', idx);
+        e.stopPropagation();
+        go(+1);
+      });
 
       document.addEventListener("keydown", (e) => {
         if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -2906,6 +4530,124 @@
         }
       });
 
+      // Order Management - Global functions (NO event delegation!)
+      window.orderMgmtData = {
+        sara: {
+          name: 'Sara Young',
+          type: '🛵 Delivery',
+          address: 'King Street No. 3B Ne',
+          payment: 'Card',
+          paymentNote: '(Card la livrare)',
+          items: ['1x Pizza Margherita', '2x Cola', '1x Desert']
+        },
+        john: {
+          name: 'John Doe',
+          type: '🛵 Delivery',
+          address: 'Main Street 45',
+          payment: 'Cash',
+          paymentNote: '(Cash la livrare)',
+          items: ['2x Burger Classic', '1x French Fries', '2x Coca Cola']
+        },
+        katheleen: {
+          name: 'Katheleen Lopes',
+          type: '🪑 Reservation',
+          address: 'Table 5 • 19:30',
+          payment: 'N/A',
+          paymentNote: '(Rezervare - plata la locație)',
+          items: ['Rezervare pentru 4 persoane']
+        }
+      };
+      
+      window.selectOrder = function(orderType) {
+        const orderDetailsPanel = document.getElementById('orderDetailsPanel');
+        const allOrderCards = document.querySelectorAll('.order-card');
+        const order = window.orderMgmtData[orderType];
+        
+        if (!order || !orderDetailsPanel) return;
+        
+        // Update selection
+        allOrderCards.forEach(c => {
+          c.style.border = '1px solid #e0e0e0';
+          c.style.background = 'white';
+          c.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+        });
+        
+        const clickedCard = document.querySelector(`.order-card[data-order="${orderType}"]`);
+        if (clickedCard) {
+          clickedCard.style.border = '2px solid #fd5c02';
+          clickedCard.style.background = '#fff3e0';
+          clickedCard.style.boxShadow = '0 2px 8px rgba(253,92,2,0.2)';
+        }
+        
+        // Show details
+        orderDetailsPanel.innerHTML = `
+          <div style="position: relative;">
+            <button onclick="closeOrderDetails()" style="position: absolute; top: 0; right: 0; width: 32px; height: 32px; border-radius: 50%; background: #f1f3f4; border: none; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; color: #5f6368; font-weight: 700;">×</button>
+            <h4 style="margin: 0 0 16px; font-size: 18px; font-weight: 700; color: #202124; padding-right: 40px;">Order Details</h4>
+          </div>
+          
+          <div style="margin-bottom: 16px;">
+            <div style="font-weight: 700; font-size: 16px; color: #202124; margin-bottom: 8px;">${order.name}</div>
+            <div style="font-size: 14px; color: #5f6368; margin-bottom: 4px;">${order.type}</div>
+            <div style="font-size: 14px; color: #5f6368;">${order.address}</div>
+          </div>
+          
+          <div style="margin-bottom: 16px; padding: 12px; background: #f1f3f4; border-radius: 8px;">
+            <div style="font-size: 12px; color: #5f6368; margin-bottom: 6px; font-weight: 600;">Payment Method</div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div style="padding: 8px 12px; background: #22c55e; color: white; border-radius: 6px; font-size: 13px; font-weight: 700;">💳 ${order.payment}</div>
+              <div style="font-size: 13px; color: #5f6368;">${order.paymentNote}</div>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 16px;">
+            <div style="font-size: 14px; font-weight: 700; color: #202124; margin-bottom: 8px;">Items:</div>
+            ${order.items.map(item => `<div style="font-size: 14px; color: #5f6368; margin-bottom: 4px;">• ${item}</div>`).join('')}
+          </div>
+          
+          <div style="margin-bottom: 0;">
+            <div style="font-size: 14px; font-weight: 700; color: #202124; margin-bottom: 8px;">Estimated Time:</div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <input type="number" placeholder="30" style="width: 80px; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; font-weight: 700; text-align: center;" value="30">
+              <span style="font-size: 14px; color: #5f6368;">minutes</span>
+              <button style="flex: 1; padding: 12px; background: #22c55e; color: white; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer;">✓ Accept Order</button>
+            </div>
+          </div>
+        `;
+        orderDetailsPanel.style.display = 'block';
+      };
+      
+      window.closeOrderDetails = function() {
+        const orderDetailsPanel = document.getElementById('orderDetailsPanel');
+        const allOrderCards = document.querySelectorAll('.order-card');
+        
+        if (orderDetailsPanel) orderDetailsPanel.style.display = 'none';
+        
+        allOrderCards.forEach(c => {
+          c.style.border = '1px solid #e0e0e0';
+          c.style.background = 'white';
+          c.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+        });
+      };
+      
+      window.openStockOverlay = function() {
+        const stockOverlay = document.getElementById('stockOverlay');
+        if (stockOverlay) {
+          stockOverlay.style.display = 'flex';
+          stockOverlay.style.pointerEvents = 'auto';
+          stockOverlay.style.zIndex = '100';
+        }
+      };
+      
+      window.closeStockOverlay = function() {
+        const stockOverlay = document.getElementById('stockOverlay');
+        if (stockOverlay) {
+          stockOverlay.style.display = 'none';
+          stockOverlay.style.pointerEvents = 'none';
+          stockOverlay.style.zIndex = '-1';
+        }
+      };
+      
       // init
       const q = parseQuery();
       sourcePill.textContent = `Sursă: ${q.src}`;
